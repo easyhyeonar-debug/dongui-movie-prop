@@ -376,7 +376,12 @@
   // 앱에서 방금 가입한 이름이 있으면 맨 위에 신규 회원으로 (같은 기기·브라우저)
   try {
     const last = JSON.parse(localStorage.getItem('cast_lastSignup') || 'null');
-    if (last && last.name) members.unshift({ id:'user' + String(last.time || Date.now()).slice(-5), name:last.name, g:'남', age:27, h:180, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-0000', time:new Date(Math.max(last.time || 0, Date.now() - 3 * 60000)), isNew:true });
+    if (last && last.name) {
+      // 같은 이름(예: 박동훈)이 이미 있으면 그 회원을 맨 위 신규로 올림 (중복 방지)
+      const k = members.findIndex(m => m.name === last.name);
+      const base = k >= 0 ? members.splice(k, 1)[0] : { id:'user' + String(last.time || Date.now()).slice(-5), name:last.name, g:'남', age:27, h:180, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-0000' };
+      members.unshift(Object.assign(base, { time:new Date(Math.max(last.time || 0, Date.now() - 3 * 60000)), isNew:true, dev: base.dev || last.dev }));
+    }
   } catch (e) {}
 
   const $ = id => document.getElementById(id);
