@@ -503,6 +503,29 @@
   #done p { color: var(--sub); margin: 0; font-size: 15px; }
   .stamp { margin-top: 20px; font-size: 13px; color: #9aa0a8; font-variant-numeric: tabular-nums; }
   @keyframes pop { to { transform: scale(1); } }
+
+  /* 캐스팅 합격 (마이 탭) */
+  #offer .back { margin: -8px 0 0 -12px; }
+  .offer-tag { color: var(--accent); font-size: 15px; font-weight: 700; margin: 26px 0 12px; }
+  #offer h2 { font-size: 24px; line-height: 1.4; margin: 0 0 22px; letter-spacing: -0.02em; word-break: keep-all; }
+  .offer-box { background: var(--soft); border-radius: 14px; padding: 18px 18px; display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; font-size: 15px; }
+  .offer-box dt { color: var(--sub); }
+  .offer-box dd { margin: 0; font-weight: 700; word-break: keep-all; }
+  .offer-note { margin-top: auto; padding-top: 28px; }
+  .offer-note h4 { font-size: 16px; margin: 0 0 10px; }
+  .offer-note ul { margin: 0 0 22px; padding-left: 18px; color: #4b5260; font-size: 13.5px; line-height: 1.7; word-break: keep-all; }
+  #offerOk.done { background: #9aa3b2; }
+  @media (max-width: 767px) {
+    .offer-tag { font-size: 17px; }
+    #offer h2 { font-size: 26px; }
+    .offer-box { font-size: 17px; }
+    .offer-note h4 { font-size: 18px; }
+    .offer-note ul { font-size: 16px; }
+  }
+  @media (min-width: 768px) {
+    #offer { flex: none; width: 460px; margin: auto; background: #fff; border-radius: 24px; padding: 40px 40px 36px;
+      box-shadow: 0 10px 40px rgba(17, 20, 24, .08); min-height: 600px; max-height: calc(100vh - 64px); }
+  }
 </style>
 </head>
 <body>
@@ -779,6 +802,25 @@
     </nav>
   </section>
 
+  <!-- 4. 캐스팅 합격 화면 (홈 하단 '마이' 탭) -->
+  <section class="screen" id="offer">
+    <button class="back" id="offerBack" aria-label="뒤로">‹</button>
+    <div class="offer-tag">캐스팅 합격</div>
+    <h2>제작사에서 <span class="js-name">배우</span>님을<br>최종 캐스팅했습니다.</h2>
+    <dl class="offer-box">
+      <dt>작품</dt><dd>장편 「낮은 목소리」</dd>
+      <dt>배역</dt><dd>주연 · 20대 남성</dd>
+    </dl>
+    <div class="offer-note">
+      <h4>캐스팅을 수락할 경우</h4>
+      <ul>
+        <li>얼굴·음성 분석 데이터가 제작사 담당자에게 공유됩니다.</li>
+        <li>촬영 일정 등 일부 설정을 제작사에서 할 수 있습니다.</li>
+      </ul>
+      <button class="agree" id="offerOk">캐스팅 수락</button>
+    </div>
+  </section>
+
 </div>
 <script>
   // 촬영용 소품. 흐름: 회원가입 → 약관 동의 → (완료) → 홈
@@ -865,6 +907,21 @@
     if (!unchecked.length) return showDone();
     unchecked.forEach((li, i) => setTimeout(() => { li.classList.add('on'); sync(); }, i * 90));
     setTimeout(showDone, unchecked.length * 90 + 250);
+  });
+
+  // 마이 탭 → 캐스팅 합격 화면
+  const offer = document.getElementById('offer');
+  const offerOk = document.getElementById('offerOk');
+  const resetOffer = () => { offerOk.textContent = '캐스팅 수락'; offerOk.classList.remove('done'); };
+  document.querySelectorAll('.tabbar span:last-child, .webnav span:last-child').forEach(el => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => { clearHomeTimers(); resetOffer(); show(offer); });
+  });
+  document.getElementById('offerBack').addEventListener('click', showHome);
+  offerOk.addEventListener('click', () => {
+    if (navigator.vibrate) navigator.vibrate(30);
+    offerOk.textContent = '수락 완료';
+    offerOk.classList.add('done');
   });
 
   function reset() {
