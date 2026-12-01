@@ -131,8 +131,13 @@
   .field input:focus { border-color: var(--accent); }
 
   /* 홈 */
-  #home { margin-bottom: calc(-20px - env(safe-area-inset-bottom)); }
-  .home-head { display: flex; align-items: center; justify-content: space-between; }
+  #home { margin-top: calc(-20px - env(safe-area-inset-top)); margin-bottom: calc(-20px - env(safe-area-inset-bottom)); }
+  /* 상단 네비게이션: 56px + 상태바(노치) 영역 */
+  .home-head {
+    display: flex; align-items: center; justify-content: space-between; flex: none;
+    height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 24px 0; margin: 0 -24px;
+    background: #fff; border-bottom: 1px solid var(--line);
+  }
   .bell { width: 22px; height: 22px; position: relative; }
   .bell::after {
     content: ""; position: absolute; right: 1px; top: 0; width: 7px; height: 7px;
@@ -294,7 +299,7 @@
     #home { margin: 0; background: var(--soft); }
     .home-head {
       background: #fff; border-bottom: 1px solid var(--line);
-      padding: 16px max(40px, calc((100% - 1200px) / 2));
+      height: 56px; margin: 0; padding: 0 max(40px, calc((100% - 1200px) / 2));
       gap: 44px; justify-content: flex-start; position: relative; z-index: 2;
     }
     .home-head .brand { font-size: 19px; color: var(--text); }
