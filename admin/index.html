@@ -2,510 +2,489 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>CAST Admin</title>
+<title>CAST ADMIN</title>
 <link rel="icon" type="image/png" href="../icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f4f6fa; --panel: #ffffff; --text: #111418; --sub: #6b7280; --line: #e6e9ef;
-    --accent: #2f6bff; --accent-soft: #eaf0ff; --side: #0f1524; --side-sub: #8a93a8;
-    --ok: #16a34a; --ok-soft: #e7f7ee; --warn: #d97706; --warn-soft: #fdf3e2; --bad: #e5484d; --bad-soft: #fdecec;
+    --navy: #2c3b50; --navy-d: #233043; --navy-dd: #1b2535; --teal: #1db3d6; --teal-d: #149cbd;
+    --bg: #eef1f5; --line: #d8dde4; --line-l: #e7eaef; --text: #333; --sub: #777; --blue: #3a5bd9;
+    --red: #e04848; --orange: #e98a1c; --green: #2e9e4f;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
-    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; font-size: 14px; }
-  button, input, select { font-family: inherit; font-size: inherit; }
-  .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 12px; }
+  button, input, select { font-family: inherit; font-size: 12px; }
+  a { color: inherit; text-decoration: none; }
   .hidden { display: none !important; }
 
-  /* 로그인 */
-  #login { min-height: 100%; display: grid; place-items: center; padding: 24px;
-    background: radial-gradient(900px 500px at 80% -10%, rgba(47,107,255,.25), transparent 60%), var(--side); }
-  .login-card { width: 100%; max-width: 380px; background: #fff; border-radius: 22px; padding: 36px 32px 30px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-  .wordmark { font-weight: 700; font-size: 22px; letter-spacing: .08em; color: var(--accent); }
-  .wordmark small { font-size: 12px; letter-spacing: .04em; color: var(--sub); font-weight: 500; margin-left: 6px; }
-  .login-card h1 { font-size: 20px; margin: 22px 0 6px; }
-  .login-card p { margin: 0 0 22px; color: var(--sub); font-size: 13px; }
-  .login-card label { display: block; font-size: 12px; color: var(--sub); font-weight: 500; margin-bottom: 6px; }
-  .login-card input { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; margin-bottom: 14px; outline: none; font-size: 15px; }
-  .login-card input:focus { border-color: var(--accent); }
-  .btn { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-line { background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
-  .login-card .btn { width: 100%; justify-content: center; padding: 14px; font-size: 15px; margin-top: 4px; }
-  .login-foot { margin-top: 18px; font-size: 12px; color: #9aa0a8; text-align: center; }
+  /* ===== 로그인 ===== */
+  #login { min-height: 100%; display: grid; place-items: center; background: var(--navy-dd); padding: 20px; }
+  .lg { width: 360px; max-width: 100%; background: #fff; border-top: 4px solid var(--teal); padding: 30px 28px; }
+  .lg .logo { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: .04em; }
+  .lg .logo span { color: var(--teal); }
+  .lg p { color: var(--sub); margin: 6px 0 20px; }
+  .lg label { display: block; margin: 0 0 4px; color: #555; font-weight: 700; }
+  .lg input { width: 100%; height: 34px; border: 1px solid #c9ced6; padding: 0 10px; margin-bottom: 12px; }
+  .lg button { width: 100%; height: 40px; border: 0; background: var(--teal); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .lg .foot { margin-top: 14px; color: #999; font-size: 11px; text-align: center; }
 
-  /* 레이아웃 */
-  #app { display: grid; grid-template-columns: 232px 1fr; min-height: 100%; }
-  .side { background: var(--side); color: #fff; padding: 22px 14px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
-  .side .wordmark { color: #fff; padding: 0 10px 22px; cursor: pointer; user-select: none; }
-  .side .wordmark small { color: var(--side-sub); }
-  .nav { display: flex; flex-direction: column; gap: 2px; }
-  .nav button { background: none; border: 0; color: var(--side-sub); text-align: left; padding: 11px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 500; white-space: nowrap; }
-  .nav button:hover { background: rgba(255,255,255,.06); color: #fff; }
-  .nav button.on { background: var(--accent); color: #fff; }
-  .nav .badge { margin-left: auto; background: var(--bad); color: #fff; font-size: 11px; border-radius: 999px; padding: 1px 7px; }
-  .side-foot { margin-top: auto; padding: 14px 10px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: 12px; color: var(--side-sub); display: flex; align-items: center; gap: 10px; }
-  .side-foot i { width: 32px; height: 32px; border-radius: 50%; background: #2a3550; display: grid; place-items: center; font-style: normal; color: #fff; font-weight: 700; }
-  .side-foot b { color: #fff; display: block; font-size: 13px; }
+  /* ===== 레이아웃 ===== */
+  #app { display: grid; grid-template-columns: 190px 1fr; grid-template-rows: 44px 1fr; min-height: 100%; }
+  .brand { grid-row: 1; background: var(--navy-dd); color: #fff; display: flex; align-items: center; padding: 0 14px; font-size: 17px; font-weight: 700; letter-spacing: .04em; cursor: pointer; user-select: none; }
+  .brand b { color: var(--teal); margin-right: 6px; }
+  .brand small { font-size: 15px; font-weight: 400; color: #cfd6e0; }
+  .topnav { grid-row: 1; background: var(--navy); display: flex; align-items: stretch; min-width: 0; overflow-x: auto; }
+  .topnav a { color: #dfe5ee; padding: 0 22px; display: flex; align-items: center; font-weight: 700; white-space: nowrap; border-right: 1px solid rgba(255,255,255,.06); cursor: pointer; }
+  .topnav a.on { background: var(--teal); color: #fff; }
+  .topnav a:hover:not(.on) { background: rgba(255,255,255,.06); }
+  .topnav .tools { margin-left: auto; display: flex; }
+  .topnav .tools a { padding: 0 14px; font-weight: 400; color: #aeb8c6; }
 
-  .main { min-width: 0; display: flex; flex-direction: column; }
-  .top { height: 60px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; padding: 0 28px; position: sticky; top: 0; z-index: 5; }
-  .top h2 { margin: 0; font-size: 17px; }
-  .search { margin-left: auto; display: flex; align-items: center; gap: 8px; background: var(--bg); border-radius: 10px; padding: 8px 12px; color: var(--sub); width: 280px; }
-  .search input { border: 0; background: none; outline: none; flex: 1; min-width: 0; }
-  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ok); font-weight: 700; }
-  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: blink 1.4s infinite; }
-  @keyframes blink { 50% { opacity: .3; } }
-  .content { padding: 26px 28px 60px; }
+  .side { grid-row: 2; background: var(--navy); color: #c9d1dc; }
+  .svc { padding: 12px 14px; background: var(--navy-d); line-height: 1.6; font-size: 11px; color: #aeb8c6; border-bottom: 1px solid rgba(255,255,255,.05); }
+  .svc b { color: #f3d54e; font-weight: 400; }
+  .svc button { margin-left: 4px; background: #fff; color: var(--navy); border: 0; font-size: 10px; padding: 1px 5px; cursor: pointer; }
+  .menu { list-style: none; margin: 0; padding: 0; }
+  .menu > li > a { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,.05); color: #c9d1dc; cursor: pointer; }
+  .menu > li > a::after { content: "⌄"; font-size: 12px; color: #7f8ba0; }
+  .menu > li.open > a { color: var(--teal); font-weight: 700; }
+  .menu > li.open > a::after { content: "⌃"; color: var(--teal); }
+  .menu ul { list-style: none; margin: 0; padding: 4px 0; background: var(--navy-dd); display: none; }
+  .menu li.open ul { display: block; }
+  .menu ul a { display: block; padding: 7px 14px 7px 24px; color: #9aa6b8; cursor: pointer; }
+  .menu ul a::before { content: "· "; }
+  .menu ul a.on { color: #fff; font-weight: 700; }
+  .cs-box { margin: 14px 10px; padding: 10px 12px; background: var(--navy-d); line-height: 1.8; color: #9aa6b8; font-size: 11px; }
+  .cs-box b { display: block; color: var(--teal); font-size: 12px; }
+  .guide { margin: 0 10px 14px; display: block; background: #1a6fb0; color: #fff; padding: 9px 10px; font-size: 11px; font-weight: 700; }
+
+  .main { grid-row: 2; padding: 16px 22px 40px; min-width: 0; }
+  .ttl { font-size: 18px; font-weight: 700; color: #222; margin: 0; }
+  .ttl::before { content: "!"; color: var(--teal); margin-right: 4px; font-weight: 900; }
+  .crumb { color: #999; font-size: 11px; margin: 4px 0 14px; }
+  .crumb b { color: var(--teal); font-weight: 400; text-decoration: underline; }
   .page { display: none; }
   .page.on { display: block; }
 
-  /* 카드 */
-  .grid { display: grid; gap: 16px; }
-  .kpis { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-  .card { background: var(--panel); border-radius: 16px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(17,20,24,.04); min-width: 0; }
-  .kpi small { color: var(--sub); font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
-  .kpi small .ic { color: var(--accent); width: 16px; height: 16px; }
-  .kpi b { display: block; font-size: 26px; margin: 8px 0 4px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-  .kpi em { font-style: normal; font-size: 12px; color: var(--ok); font-weight: 500; }
-  .kpi em.down { color: var(--bad); }
-  .row2 { grid-template-columns: 2fr 1fr; margin-top: 16px; }
-  .card h3 { margin: 0 0 14px; font-size: 15px; display: flex; align-items: center; justify-content: space-between; }
-  .card h3 span { font-size: 12px; color: var(--sub); font-weight: 500; }
+  /* 검색 박스 */
+  .sbox { background: #fff; border: 1px solid var(--line); display: flex; align-items: stretch; margin-bottom: 14px; }
+  .sbox .rows { flex: 1; padding: 10px 14px; }
+  .srow { display: flex; align-items: center; min-height: 28px; flex-wrap: wrap; gap: 2px 0; }
+  .srow > span:first-child { width: 86px; color: #555; flex: none; }
+  .srow > span:first-child::before { content: "· "; color: #999; }
+  .srow label { margin-right: 12px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; white-space: nowrap; }
+  .srow input[type=checkbox] { margin: 0; accent-color: #4a6fd8; }
+  .srow select, .srow input[type=text] { height: 22px; border: 1px solid #c9ced6; padding: 0 6px; margin-right: 6px; }
+  .srow input[type=text] { width: 180px; }
+  .sbtn { width: 120px; border-left: 1px solid var(--line-l); display: grid; place-items: center; }
+  .sbtn button { width: 60px; height: 40px; background: var(--teal); color: #fff; border: 0; font-weight: 700; cursor: pointer; }
+  .sbtn button:hover { background: var(--teal-d); }
 
-  .bars { display: flex; align-items: flex-end; gap: 14px; height: 200px; padding-top: 10px; }
-  .bars div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
-  .bars i { width: 100%; max-width: 44px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #5b8cff, #2f6bff); display: block; position: relative; }
-  .bars i.today { background: linear-gradient(180deg, #ff8a8d, #e5484d); }
-  .bars i::after { content: attr(data-v); position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--sub); font-style: normal; white-space: nowrap; }
-  .bars span { font-size: 12px; color: var(--sub); }
+  /* 결과 */
+  .rhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: #555; }
+  .rhead b { color: var(--red); }
+  .view { font-size: 10px; color: #999; }
+  .view span { display: inline-block; padding: 1px 4px; border: 1px solid #ddd; margin-left: 1px; background: #fff; }
+  .view span.on { background: #f39c12; color: #fff; border-color: #f39c12; }
+  .panel { background: #fff; border: 1px solid var(--line); padding: 10px 12px; }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 980px; }
+  th { background: #f6f7f9; border-top: 1px solid #c6ccd5; border-bottom: 1px solid var(--line); padding: 8px 6px; font-weight: 400; color: #555; white-space: nowrap; }
+  td { border-bottom: 1px solid var(--line-l); padding: 7px 6px; text-align: center; white-space: nowrap; }
+  td.l { text-align: left; }
+  tr:hover td { background: #fafbfd; }
+  tr.new td { background: #fff9e5; }
+  input.rowchk, th input { accent-color: #4a6fd8; }
+  .grade { color: var(--blue); }
+  .grade.vip { color: #b0368c; font-weight: 700; }
+  .st-ok { color: #555; }
+  .st-wait { color: var(--orange); }
+  .st-bad { color: var(--red); }
+  .cons { display: inline-flex; gap: 3px; }
+  .cons i { width: 15px; height: 15px; border: 1px solid #c3c8d0; background: #fff; display: inline-grid; place-items: center; font-style: normal; font-size: 10px; line-height: 1; color: transparent; }
+  .cons i.y { background: #4a6fd8; border-color: #4a6fd8; color: #fff; }
+  th .cons-h { display: inline-flex; gap: 3px; }
+  th .cons-h em { width: 15px; font-style: normal; font-size: 10px; color: #888; text-align: center; }
+  .cnt { display: inline-block; min-width: 26px; padding: 0 4px; border: 1px solid #ccc; font-size: 10px; color: #888; margin-left: 4px; }
+  .mb { display: inline-block; border: 1px solid #c9ced6; background: #fff; padding: 2px 6px; font-size: 11px; color: #555; margin: 0 1px; cursor: pointer; }
+  .mb:hover { border-color: var(--teal); color: var(--teal); }
+  .mb.hot { border-color: var(--orange); color: var(--orange); }
+  .newtag { display: inline-block; background: var(--red); color: #fff; font-size: 9px; padding: 0 3px; margin-left: 3px; vertical-align: 1px; }
+  .rfoot { display: flex; justify-content: flex-end; gap: 4px; margin-top: 10px; }
+  .bb { border: 0; color: #fff; padding: 7px 12px; font-weight: 700; cursor: pointer; }
+  .bb.t { background: var(--teal); }
+  .bb.b { background: #4a6fd8; }
+  .pager { display: flex; justify-content: center; gap: 3px; margin: 12px 0 0; }
+  .pager span { min-width: 22px; height: 22px; border: 1px solid #ccc; background: #fff; display: grid; place-items: center; font-size: 11px; color: #777; cursor: pointer; }
+  .pager span.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .bulk { margin-top: 26px; background: #fff; border: 1px solid var(--line); padding: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+  .bulk b { margin-right: 8px; }
+  .bulk .warn { color: var(--red); margin-left: 6px; }
+  .empty { padding: 30px 0; color: #999; }
+  .legend { margin: 8px 0 0; color: #888; font-size: 11px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; background: #4a6fd8; vertical-align: -1px; margin: 0 3px 0 8px; }
+  .legend i.n { background: #fff; border: 1px solid #c3c8d0; }
 
-  .prog { margin-bottom: 14px; }
-  .prog:last-child { margin-bottom: 0; }
-  .prog div { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
-  .prog div b { font-variant-numeric: tabular-nums; }
-  .track { height: 8px; border-radius: 4px; background: #edf0f5; overflow: hidden; }
-  .track i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+  /* 통계 */
+  .kp { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .kp div { background: #fff; border: 1px solid var(--line); padding: 12px 14px; }
+  .kp small { color: #777; }
+  .kp b { display: block; font-size: 20px; margin-top: 4px; color: #222; }
+  .kp em { font-style: normal; color: var(--green); font-size: 11px; }
+  .chart { display: flex; align-items: flex-end; gap: 18px; height: 180px; padding: 20px 10px 0; }
+  .chart div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; color: #777; }
+  .chart i { width: 100%; max-width: 40px; background: var(--teal); display: block; position: relative; }
+  .chart i::after { content: attr(data-v); position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10px; color: #555; }
+  .chart i.today { background: var(--orange); }
+  .h3 { font-size: 13px; font-weight: 700; margin: 0 0 8px; color: #333; }
+  .h3::before { content: "■ "; color: var(--teal); font-size: 10px; }
+  .thumb { width: 34px; height: 48px; object-fit: cover; object-position: top; display: block; margin: 0 auto; border: 1px solid #ddd; }
+  .bar { height: 8px; background: #e7eaef; width: 120px; display: inline-block; vertical-align: middle; }
+  .bar i { display: block; height: 100%; background: var(--teal); }
 
-  /* 표 */
-  .tbl-wrap { overflow-x: auto; margin: 0 -20px; padding: 0 20px; }
-  table { width: 100%; border-collapse: collapse; min-width: 720px; }
-  th { text-align: left; font-size: 12px; color: var(--sub); font-weight: 500; padding: 10px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  td { padding: 13px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  tr:last-child td { border-bottom: 0; }
-  tbody tr.click { cursor: pointer; }
-  tbody tr.click:hover td { background: #f8faff; }
-  tr.new td { background: #fff8e6; }
-  tr.new td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
-  .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
-  .p-ok { background: var(--ok-soft); color: var(--ok); }
-  .p-warn { background: var(--warn-soft); color: var(--warn); }
-  .p-bad { background: var(--bad-soft); color: var(--bad); }
-  .p-blue { background: var(--accent-soft); color: var(--accent); }
-  .p-gray { background: #eef0f4; color: var(--sub); }
-  .dots span { display: inline-block; width: 22px; height: 22px; border-radius: 6px; font-size: 11px; font-weight: 700; text-align: center; line-height: 22px; margin-right: 3px; background: #eef0f4; color: #b0b5bd; }
-  .dots span.y { background: var(--accent-soft); color: var(--accent); }
-  .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
-  .toolbar select { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #fff; }
-  .toolbar .sp { flex: 1; }
-  .who { display: flex; align-items: center; gap: 10px; }
-  .who i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; color: #fff; flex: none; }
-
-  /* 상세 패널 */
-  .drawer-bg { position: fixed; inset: 0; background: rgba(15,21,36,.45); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .2s; }
-  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: #fff; z-index: 21; transform: translateX(100%); transition: transform .25s ease; display: flex; flex-direction: column; }
-  .drawer.on { transform: none; }
-  .drawer-bg.on { opacity: 1; pointer-events: auto; }
-  .d-head { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; }
-  .d-head i { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 18px; font-weight: 700; color: #fff; }
-  .d-head b { font-size: 18px; display: block; }
-  .d-head small { color: var(--sub); }
-  .d-close { margin-left: auto; background: var(--bg); border: 0; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 18px; }
-  .d-body { padding: 20px 24px 40px; overflow-y: auto; flex: 1; }
-  .d-sec { margin-bottom: 24px; }
-  .d-sec h4 { margin: 0 0 10px; font-size: 13px; color: var(--sub); font-weight: 500; }
-  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 9px 12px; font-size: 13.5px; }
-  .kv span { color: var(--sub); }
-  .files { display: grid; gap: 8px; }
-  .file { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
-  .file .ic { color: var(--accent); }
-  .file div { flex: 1; min-width: 0; }
-  .file small { display: block; color: var(--sub); font-size: 12px; }
-  .scan { height: 150px; border-radius: 14px; background: #0f1524; position: relative; overflow: hidden; margin-bottom: 10px; }
+  /* 회원 정보 팝업 */
+  .mbg { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 30; display: none; align-items: flex-start; justify-content: center; padding: 40px 12px; overflow-y: auto; }
+  .mbg.on { display: flex; }
+  .modal { background: #fff; width: 720px; max-width: 100%; border-top: 3px solid var(--teal); }
+  .mh { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .mh b { font-size: 14px; }
+  .mh button { border: 0; background: none; font-size: 20px; cursor: pointer; color: #888; line-height: 1; }
+  .mbody { padding: 14px 16px 18px; }
+  .ft { width: 100%; min-width: 0; margin-bottom: 14px; }
+  .ft th { width: 120px; text-align: left; background: #f6f7f9; border: 1px solid var(--line-l); padding: 7px 10px; }
+  .ft td { text-align: left; border: 1px solid var(--line-l); padding: 7px 10px; white-space: normal; }
+  .ct { min-width: 0; margin-bottom: 14px; }
+  .ct th, .ct td { border: 1px solid var(--line-l); }
+  .ok { color: var(--blue); font-weight: 700; }
+  .no { color: #aaa; }
+  .scan { height: 120px; background: #111a2b; position: relative; overflow: hidden; margin-bottom: 14px; }
   .scan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .scan::after { content: ""; position: absolute; left: 0; right: 0; height: 40px; background: linear-gradient(180deg, transparent, rgba(47,107,255,.35), transparent); animation: sweep 2.4s linear infinite; }
-  @keyframes sweep { from { top: -40px; } to { top: 150px; } }
-  .wave { display: flex; align-items: center; gap: 2px; height: 44px; }
-  .wave i { flex: 1; background: var(--accent); border-radius: 2px; opacity: .8; }
+  .scan::after { content: ""; position: absolute; left: 0; right: 0; height: 30px; background: linear-gradient(180deg, transparent, rgba(29,179,214,.35), transparent); animation: sw 2.2s linear infinite; }
+  @keyframes sw { from { top: -30px; } to { top: 120px; } }
 
-  /* 데이터 처리 큐 */
-  .job { display: grid; grid-template-columns: 1.4fr 1fr 1.6fr 90px; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .job:last-child { border-bottom: 0; }
-  .job b { display: block; font-size: 13.5px; }
-  .job small { color: var(--sub); font-size: 12px; }
-
-  /* 오디션 */
-  .aud-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-  .aud { padding: 0; overflow: hidden; }
-  .aud img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; display: block; }
-  .aud div { padding: 14px 16px 16px; }
-  .aud b { display: block; font-size: 15px; margin-bottom: 4px; }
-  .aud p { margin: 0 0 10px; color: var(--sub); font-size: 12.5px; }
-  .aud .nums { display: flex; gap: 14px; font-size: 12.5px; color: var(--sub); }
-  .aud .nums strong { color: var(--text); font-size: 15px; display: block; }
-
-  .note { font-size: 12px; color: var(--sub); margin-top: 12px; }
-
-  /* 반응형 */
-  @media (max-width: 1100px) { .row2 { grid-template-columns: 1fr; } }
-  @media (max-width: 820px) {
-    #app { grid-template-columns: 1fr; }
-    .side { position: sticky; top: 0; height: auto; flex-direction: row; align-items: center; padding: 10px 12px; z-index: 10; gap: 6px; overflow-x: auto; }
-    .side .wordmark { padding: 0 8px 0 4px; font-size: 18px; flex: none; }
-    .side .wordmark small { display: none; }
-    .nav { flex-direction: row; }
-    .nav button { padding: 8px 10px; font-size: 13px; }
-    .nav button .ic { display: none; }
-    .side-foot { display: none; }
-    .top { padding: 0 16px; top: 54px; height: 54px; }
-    .search { width: auto; flex: 1; }
-    .top .live { display: none; }
-    .content { padding: 16px 16px 40px; }
-    .job { grid-template-columns: 1fr; gap: 6px; }
+  @media (max-width: 860px) {
+    #app { grid-template-columns: 1fr; grid-template-rows: 44px auto 1fr; }
+    .brand { grid-row: 1; }
+    .topnav { grid-row: 2; height: 40px; }
+    .side { display: none; }
+    .main { grid-row: 3; padding: 12px; }
+    .sbox { flex-direction: column; }
+    .sbtn { width: auto; border-left: 0; border-top: 1px solid var(--line-l); padding: 8px; }
+    .sbtn button { width: 100%; height: 34px; }
+    .srow > span:first-child { width: 100%; margin-top: 4px; }
   }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></symbol>
-  <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M9.5 9.5v1M14.5 9.5v1M9 15c1.7 1.3 4.3 1.3 6 0"/></symbol>
-  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l2.5-4.5h15L21 8M8 3.5 10 8M13.5 3.5 15.5 8"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
-  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></symbol>
-  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5.5-5.5L5 20"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
-</defs></svg>
 
 <!-- 로그인 -->
 <section id="login">
-  <form class="login-card" id="loginForm" autocomplete="off">
-    <div class="wordmark">CAST<small>Admin</small></div>
-    <h1>관리자 로그인</h1>
-    <p>승인된 관리자만 접근할 수 있습니다.</p>
-    <label>아이디</label>
-    <input type="text" placeholder="admin@cast.app" value="admin@cast.app">
-    <label>비밀번호</label>
-    <input type="password" placeholder="비밀번호" value="castadmin">
-    <button class="btn btn-primary" type="submit">로그인</button>
-    <div class="login-foot">접속 기록은 보안을 위해 저장됩니다 · IP 211.***.**.42</div>
+  <form class="lg" id="loginForm" autocomplete="off">
+    <div class="logo"><span>CAST</span> ADMIN</div>
+    <p>관리자 계정으로 로그인해 주세요.</p>
+    <label>아이디</label><input type="text" value="castadmin">
+    <label>비밀번호</label><input type="password" value="castadmin">
+    <button type="submit">로그인</button>
+    <div class="foot">접속 IP 211.***.**.42 · 모든 접속 기록이 저장됩니다.</div>
   </form>
 </section>
 
-<!-- 관리자 화면 -->
+<!-- 관리자 -->
 <div id="app" class="hidden">
+  <div class="brand" id="logo" title="길게 누르면 로그인 화면으로"><b>CAST</b><small>ADMIN</small></div>
+  <nav class="topnav" id="topnav">
+    <a class="on" data-p="members">사이트 운영</a>
+    <a data-p="bio">생체 데이터</a>
+    <a data-p="aud">오디션 관리</a>
+    <a data-p="partner">제휴사 제공</a>
+    <a data-p="stats">통계</a>
+    <a data-p="cs">고객센터</a>
+    <span class="tools"><a title="PC">▭</a><a title="모바일">▯</a><a title="로그아웃" id="logout">⇥</a></span>
+  </nav>
+
   <aside class="side">
-    <div class="wordmark" id="logo" title="길게 누르면 로그인 화면으로">CAST<small>Admin</small></div>
-    <nav class="nav" id="nav">
-      <button data-p="dash" class="on"><svg class="ic"><use href="#i-dash"/></svg>대시보드</button>
-      <button data-p="members"><svg class="ic"><use href="#i-users"/></svg>회원 관리<span class="badge" id="newBadge">N</span></button>
-      <button data-p="bio"><svg class="ic"><use href="#i-face"/></svg>생체 데이터</button>
-      <button data-p="aud"><svg class="ic"><use href="#i-film"/></svg>오디션·매칭</button>
-      <button data-p="partner"><svg class="ic"><use href="#i-share"/></svg>제휴사 제공</button>
-      <button data-p="cs"><svg class="ic"><use href="#i-chat"/></svg>문의 관리</button>
-    </nav>
-    <div class="side-foot"><i>운</i><div><b>운영팀 관리자</b>admin@cast.app</div></div>
+    <div class="svc">서비스 이용 기간<br><b>2026.11.01~2027.10.31</b><br>남은기간 : 334일<button>연장하기</button></div>
+    <ul class="menu" id="menu">
+      <li class="open"><a>회원관리</a><ul>
+        <li><a class="on" data-p="members">회원 리스트</a></li>
+        <li><a data-p="members" data-grade="가입신청자">가입대기 회원</a></li>
+        <li><a data-p="members" data-grade="탈퇴대기자">탈퇴회원 리스트</a></li>
+      </ul></li>
+      <li><a>생체데이터관리</a><ul>
+        <li><a data-p="bio">처리 작업</a></li>
+        <li><a data-p="bio">얼굴·음성 데이터</a></li>
+      </ul></li>
+      <li><a>오디션관리</a><ul><li><a data-p="aud">오디션 리스트</a></li></ul></li>
+      <li><a>제휴사관리</a><ul><li><a data-p="partner">데이터 제공 이력</a></li></ul></li>
+      <li><a>통계</a><ul><li><a data-p="stats">가입·수집 통계</a></li></ul></li>
+      <li><a>고객센터</a><ul><li><a data-p="cs">1:1 문의</a></li></ul></li>
+    </ul>
+    <div class="cs-box"><b>고객센터</b>010-2612-3673<br>평일 10:00 ~ 18:00</div>
+    <a class="guide">관리자 운영 가이드 ›</a>
   </aside>
 
   <main class="main">
-    <header class="top">
-      <h2 id="pageTitle">대시보드</h2>
-      <span class="live">실시간 수집 중</span>
-      <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="q" placeholder="회원 이름, ID 검색"></label>
-    </header>
+    <!-- 회원 리스트 -->
+    <section class="page on" id="p-members">
+      <h2 class="ttl">회원 리스트</h2>
+      <div class="crumb">사이트 운영 &gt; 회원관리 &gt; <b>회원 리스트</b></div>
 
-    <div class="content">
-      <!-- 대시보드 -->
-      <section class="page on" id="p-dash">
-        <div class="grid kpis">
-          <div class="card kpi"><small><svg class="ic"><use href="#i-users"/></svg>전체 회원</small><b id="kTotal">48,213</b><em>+312 오늘</em></div>
-          <div class="card kpi"><small><svg class="ic"><use href="#i-face"/></svg>수집된 얼굴 데이터</small><b>41,870</b><em>+298 오늘</em></div>
-          <div class="card kpi"><small><svg class="ic"><use href="#i-mic"/></svg>음성 샘플</small><b>38,442</b><em>+276 오늘</em></div>
-          <div class="card kpi"><small><svg class="ic"><use href="#i-film"/></svg>매칭 성사</small><b>2,931</b><em>+41 오늘</em></div>
-          <div class="card kpi"><small><svg class="ic"><use href="#i-share"/></svg>제휴사 제공</small><b>19,604</b><em>+1,120 이번 주</em></div>
-          <div class="card kpi"><small><svg class="ic"><use href="#i-chat"/></svg>미처리 문의</small><b>17</b><em class="down">+5 오늘</em></div>
-        </div>
-
-        <div class="grid row2">
-          <div class="card">
-            <h3>최근 7일 가입자 <span>단위: 명</span></h3>
-            <div class="bars">
-              <div><i style="height:52%" data-v="184"></i><span>월</span></div>
-              <div><i style="height:61%" data-v="216"></i><span>화</span></div>
-              <div><i style="height:58%" data-v="205"></i><span>수</span></div>
-              <div><i style="height:74%" data-v="263"></i><span>목</span></div>
-              <div><i style="height:69%" data-v="244"></i><span>금</span></div>
-              <div><i style="height:83%" data-v="295"></i><span>토</span></div>
-              <div><i class="today" style="height:88%" data-v="312"></i><span>오늘</span></div>
-            </div>
+      <form class="sbox" id="sform">
+        <div class="rows">
+          <div class="srow"><span>회원등급</span>
+            <label><input type="checkbox" name="g" value="전체">전체</label>
+            <label><input type="checkbox" name="g" value="탈퇴대기자">탈퇴대기자</label>
+            <label><input type="checkbox" name="g" value="가입신청자">가입신청자</label>
+            <label><input type="checkbox" name="g" value="일반회원" checked>일반회원</label>
+            <label><input type="checkbox" name="g" value="VIP회원">VIP회원</label>
           </div>
-          <div class="card">
-            <h3>데이터 처리 현황 <span>오늘</span></h3>
-            <div class="prog"><div><span>얼굴 특징점 추출</span><b>96%</b></div><div class="track"><i style="width:96%"></i></div></div>
-            <div class="prog"><div><span>음성 모델 학습</span><b>81%</b></div><div class="track"><i style="width:81%"></i></div></div>
-            <div class="prog"><div><span>연기 영상 분석</span><b>67%</b></div><div class="track"><i style="width:67%"></i></div></div>
-            <div class="prog"><div><span>AI 합성 테스트 생성</span><b>42%</b></div><div class="track"><i style="width:42%;background:#a690e8"></i></div></div>
-            <div class="prog"><div><span>제휴사 전송 대기</span><b>1,284건</b></div><div class="track"><i style="width:58%;background:var(--warn)"></i></div></div>
+          <div class="srow"><span>동의항목</span>
+            <label><input type="checkbox" name="c" value="0">얼굴 정보</label>
+            <label><input type="checkbox" name="c" value="1">음성 정보</label>
+            <label><input type="checkbox" name="c" value="2">연기 영상</label>
+            <label><input type="checkbox" name="c" value="3">AI 캐스팅 매칭</label>
+            <label><input type="checkbox" name="c" value="4">테스트 콘텐츠</label>
+            <label><input type="checkbox" name="c" value="5">음성·텍스트 데이터</label>
+          </div>
+          <div class="srow"><span>검색어</span>
+            <select id="sfield"><option value="name">이름</option><option value="id">아이디</option><option value="phone">휴대폰</option></select><input type="text" id="skey">
+            <label><input type="checkbox" id="sonline">현재 접속중인 회원만 검색</label>
           </div>
         </div>
+        <div class="sbtn"><button type="submit">검색</button></div>
+      </form>
 
-        <div class="card" style="margin-top:16px">
-          <h3>최근 가입 회원 <span><a href="#" data-go="members" style="color:var(--accent);text-decoration:none">전체보기 ›</a></span></h3>
-          <div class="tbl-wrap"><table><thead><tr><th>회원</th><th>성별·나이</th><th>가입 시각</th><th>약관 동의</th><th>수집 항목</th><th>상태</th></tr></thead><tbody id="recentBody"></tbody></table></div>
-        </div>
-      </section>
+      <div class="rhead"><span>검색결과 : <b id="rcount">0</b> / 총 <span id="rtotal">0</span> 검색결과</span>
+        <span class="view">VIEW <span class="on">10</span><span>20</span><span>30</span><span>50</span><span>100</span></span></div>
+      <div class="panel">
+        <div class="tw"><table>
+          <thead><tr>
+            <th><input type="checkbox" id="chkAll"></th><th>번호</th><th>아이디</th><th>이름</th><th>성별/나이</th><th>회원등급</th>
+            <th>동의항목<br><span class="cons-h"><em>얼</em><em>음</em><em>영</em><em>매</em><em>테</em><em>데</em></span></th>
+            <th>상태</th><th>로그인</th><th>가입일</th><th>관리</th>
+          </tr></thead>
+          <tbody id="mbody"></tbody>
+        </table></div>
+        <div class="legend">동의항목: 얼(얼굴 정보) · 음(음성 정보) · 영(연기 영상) · 매(AI 캐스팅 매칭) · 테(테스트 콘텐츠) · 데(음성·텍스트 데이터)<i></i>동의<i class="n"></i>미동의</div>
+      </div>
+      <div class="rfoot"><button class="bb t">회원등록</button><button class="bb b">일괄등록</button></div>
+      <div class="pager"><span>«</span><span>‹</span><span class="on">1</span><span>2</span><span>›</span><span>»</span></div>
 
-      <!-- 회원 관리 -->
-      <section class="page" id="p-members">
-        <div class="card">
-          <div class="toolbar">
-            <select><option>전체 회원</option><option>신규 가입</option><option>분석 완료</option></select>
-            <select><option>전체 성별</option><option>남성</option><option>여성</option></select>
-            <span class="sp"></span>
-            <button class="btn btn-line"><svg class="ic"><use href="#i-down"/></svg>엑셀 다운로드</button>
-          </div>
-          <div class="tbl-wrap"><table><thead><tr><th>회원 ID</th><th>회원</th><th>성별·나이</th><th>키</th><th>가입일</th><th>약관 동의</th><th>수집 (얼굴·음성·영상)</th><th>상태</th></tr></thead><tbody id="memberBody"></tbody></table></div>
-          <div class="note">행을 누르면 회원 상세 정보와 수집된 데이터를 볼 수 있습니다.</div>
-        </div>
-      </section>
+      <div class="bulk"><b>회원 일괄처리</b>
+        <span class="mb">메일발송</span><span class="mb">SMS발송</span><span class="mb">쪽지발송</span><span class="mb">등급변경</span>
+        <span class="mb">정보받기</span><span class="mb hot">제휴사 제공</span><span class="mb">탈퇴처리</span>
+        <span class="warn">※체크한 회원만 처리됩니다.</span></div>
+    </section>
 
-      <!-- 생체 데이터 -->
-      <section class="page" id="p-bio">
-        <div class="grid kpis">
-          <div class="card kpi"><small><svg class="ic"><use href="#i-face"/></svg>처리 대기</small><b>312</b><em>평균 2분 14초</em></div>
-          <div class="card kpi"><small><svg class="ic"><use href="#i-mic"/></svg>학습 중인 음성 모델</small><b>86</b><em>GPU 사용률 92%</em></div>
-          <div class="card kpi"><small><svg class="ic"><use href="#i-video"/></svg>합성 테스트 생성</small><b>1,047</b><em>이번 주</em></div>
-          <div class="card kpi"><small><svg class="ic"><use href="#i-img"/></svg>저장 용량</small><b>184 TB</b><em class="down">78% 사용</em></div>
-        </div>
-        <div class="card" style="margin-top:16px">
-          <h3>처리 작업 <span class="live">실시간</span></h3>
-          <div id="jobs"></div>
-        </div>
-      </section>
+    <!-- 생체 데이터 -->
+    <section class="page" id="p-bio">
+      <h2 class="ttl">생체 데이터 처리</h2>
+      <div class="crumb">생체 데이터 &gt; <b>처리 작업</b></div>
+      <div class="kp">
+        <div><small>처리 대기</small><b>312건</b><em>평균 2분 14초</em></div>
+        <div><small>음성 모델 학습 중</small><b>86건</b><em>GPU 92%</em></div>
+        <div><small>합성 테스트 생성</small><b>1,047건</b><em>이번 주</em></div>
+        <div><small>저장 용량</small><b>184TB</b><em style="color:var(--red)">78% 사용</em></div>
+      </div>
+      <div class="panel"><div class="tw"><table>
+        <thead><tr><th>번호</th><th>아이디</th><th>이름</th><th>작업</th><th>대상 파일</th><th>진행률</th><th>상태</th></tr></thead>
+        <tbody id="jbody"></tbody></table></div></div>
+    </section>
 
-      <!-- 오디션·매칭 -->
-      <section class="page" id="p-aud">
-        <div class="grid aud-grid" id="audGrid"></div>
-      </section>
+    <!-- 오디션 -->
+    <section class="page" id="p-aud">
+      <h2 class="ttl">오디션 리스트</h2>
+      <div class="crumb">오디션 관리 &gt; <b>오디션 리스트</b></div>
+      <div class="panel"><div class="tw"><table>
+        <thead><tr><th>번호</th><th>포스터</th><th>작품명</th><th>구분</th><th>모집</th><th>지원자</th><th>AI 매칭</th><th>마감</th><th>상태</th><th>관리</th></tr></thead>
+        <tbody id="abody"></tbody></table></div></div>
+    </section>
 
-      <!-- 제휴사 제공 -->
-      <section class="page" id="p-partner">
-        <div class="card">
-          <h3>제휴사 데이터 제공 이력 <span>약관 제10조에 따른 제공</span></h3>
-          <div class="tbl-wrap"><table><thead><tr><th>일시</th><th>제휴사</th><th>구분</th><th>제공 항목</th><th>건수</th><th>상태</th></tr></thead><tbody id="partnerBody"></tbody></table></div>
-        </div>
-      </section>
+    <!-- 제휴사 -->
+    <section class="page" id="p-partner">
+      <h2 class="ttl">제휴사 데이터 제공 이력</h2>
+      <div class="crumb">제휴사 제공 &gt; <b>데이터 제공 이력</b> (이용약관 제10조)</div>
+      <div class="panel"><div class="tw"><table>
+        <thead><tr><th>번호</th><th>일시</th><th>제휴사</th><th>구분</th><th>제공 항목</th><th>건수</th><th>상태</th></tr></thead>
+        <tbody id="pbody"></tbody></table></div></div>
+    </section>
 
-      <!-- 문의 관리 -->
-      <section class="page" id="p-cs">
-        <div class="card">
-          <h3>고객 문의 <span>고객센터 010-2612-3673</span></h3>
-          <div class="tbl-wrap"><table><thead><tr><th>접수</th><th>회원</th><th>유형</th><th>내용</th><th>채널</th><th>상태</th></tr></thead><tbody id="csBody"></tbody></table></div>
-        </div>
-      </section>
-    </div>
+    <!-- 통계 -->
+    <section class="page" id="p-stats">
+      <h2 class="ttl">가입·수집 통계</h2>
+      <div class="crumb">통계 &gt; <b>가입·수집 통계</b></div>
+      <div class="kp">
+        <div><small>전체 회원</small><b>48,213</b><em>+312 오늘</em></div>
+        <div><small>얼굴 데이터</small><b>41,870</b><em>+298 오늘</em></div>
+        <div><small>음성 샘플</small><b>38,442</b><em>+276 오늘</em></div>
+        <div><small>매칭 성사</small><b>2,931</b><em>+41 오늘</em></div>
+        <div><small>제휴사 제공</small><b>19,604</b><em>+1,120 이번 주</em></div>
+        <div><small>약관 전체 동의율</small><b>99.7%</b><em>필수 6항목</em></div>
+      </div>
+      <div class="panel"><div class="h3">최근 7일 가입자</div>
+        <div class="chart">
+          <div><i style="height:52%" data-v="184"></i>월</div><div><i style="height:61%" data-v="216"></i>화</div>
+          <div><i style="height:58%" data-v="205"></i>수</div><div><i style="height:74%" data-v="263"></i>목</div>
+          <div><i style="height:69%" data-v="244"></i>금</div><div><i style="height:83%" data-v="295"></i>토</div>
+          <div><i class="today" style="height:88%" data-v="312"></i>오늘</div>
+        </div></div>
+    </section>
+
+    <!-- 고객센터 -->
+    <section class="page" id="p-cs">
+      <h2 class="ttl">1:1 문의</h2>
+      <div class="crumb">고객센터 &gt; <b>1:1 문의</b> · 대표번호 010-2612-3673</div>
+      <div class="panel"><div class="tw"><table>
+        <thead><tr><th>번호</th><th>접수</th><th>아이디</th><th>이름</th><th>유형</th><th>내용</th><th>채널</th><th>상태</th></tr></thead>
+        <tbody id="cbody"></tbody></table></div></div>
+    </section>
   </main>
 </div>
 
-<!-- 회원 상세 -->
-<div class="drawer-bg" id="dBg"></div>
-<aside class="drawer" id="drawer">
-  <div class="d-head"><i id="dAv">김</i><div><b id="dName">-</b><small id="dSub">-</small></div><button class="d-close" id="dClose" aria-label="닫기">×</button></div>
-  <div class="d-body" id="dBody"></div>
-</aside>
+<!-- 회원 정보 팝업 -->
+<div class="mbg" id="mbg"><div class="modal">
+  <div class="mh"><b id="mTitle">회원 정보</b><button id="mClose" aria-label="닫기">×</button></div>
+  <div class="mbody" id="mBody"></div>
+</div></div>
 
 <script>
-  // ===== 소품용 가짜 데이터 =====
-  const COLORS = ['#2f6bff','#e5484d','#16a34a','#a855f7','#d97706','#0ea5e9','#db2777','#64748b'];
+  const CONSENTS = ['얼굴 정보 수집 및 분석', '음성 정보 수집 및 분석', '연기 영상 분석', 'AI 기반 캐스팅 매칭', '오디션 테스트 콘텐츠 생성 및 활용', '서비스 이용 과정에서 생성되는 음성·텍스트 데이터 활용'];
+  // 소품용 가짜 회원 (c: 동의 항목 6개, 1=동의)
   const members = [
-    { id:'C-48213', name:'김*준', g:'남', age:27, h:180, date:'2026.12.01 13:52', consent:'전체 동의', d:[1,1,1], st:'분석 중' },
-    { id:'C-48212', name:'이*은', g:'여', age:24, h:165, date:'2026.12.01 13:47', consent:'전체 동의', d:[1,1,0], st:'분석 중' },
-    { id:'C-48211', name:'박*호', g:'남', age:31, h:176, date:'2026.12.01 13:41', consent:'전체 동의', d:[1,1,1], st:'분석 완료' },
-    { id:'C-48210', name:'최*린', g:'여', age:22, h:162, date:'2026.12.01 13:30', consent:'전체 동의', d:[1,0,0], st:'수집 중' },
-    { id:'C-48209', name:'정*우', g:'남', age:29, h:183, date:'2026.12.01 13:22', consent:'전체 동의', d:[1,1,1], st:'제휴사 제공' },
-    { id:'C-48208', name:'강*아', g:'여', age:26, h:168, date:'2026.12.01 13:15', consent:'전체 동의', d:[1,1,1], st:'분석 완료' },
-    { id:'C-48207', name:'조*현', g:'남', age:23, h:178, date:'2026.12.01 12:58', consent:'전체 동의', d:[1,1,0], st:'분석 중' },
-    { id:'C-48206', name:'윤*서', g:'여', age:28, h:160, date:'2026.12.01 12:44', consent:'전체 동의', d:[1,1,1], st:'합성 테스트' },
-    { id:'C-48205', name:'장*민', g:'남', age:34, h:174, date:'2026.12.01 12:31', consent:'전체 동의', d:[1,1,1], st:'제휴사 제공' },
-    { id:'C-48204', name:'임*율', g:'여', age:21, h:166, date:'2026.12.01 12:20', consent:'전체 동의', d:[1,0,0], st:'수집 중' },
-    { id:'C-48203', name:'한*진', g:'남', age:25, h:181, date:'2026.12.01 12:02', consent:'전체 동의', d:[1,1,1], st:'분석 완료' },
-    { id:'C-48202', name:'오*희', g:'여', age:30, h:163, date:'2026.12.01 11:49', consent:'전체 동의', d:[1,1,1], st:'합성 테스트' },
-    { id:'C-48201', name:'서*원', g:'남', age:27, h:177, date:'2026.12.01 11:33', consent:'전체 동의', d:[1,1,0], st:'분석 중' },
-    { id:'C-48200', name:'신*영', g:'여', age:25, h:167, date:'2026.12.01 11:20', consent:'전체 동의', d:[1,1,1], st:'제휴사 제공' }
+    { id:'kimdj94', name:'김도준', g:'남', age:27, h:180, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-2741' },
+    { id:'seoeun_l', name:'이서은', g:'여', age:24, h:165, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:3, phone:'010-****-8812' },
+    { id:'junho.p', name:'박준호', g:'남', age:31, h:176, grade:'VIP회원', c:[1,1,1,1,1,1], st:'정상', login:12, phone:'010-****-0937' },
+    { id:'yerin22', name:'최예린', g:'여', age:22, h:162, grade:'가입신청자', c:[1,1,0,1,0,0], st:'승인대기', login:0, phone:'010-****-5520' },
+    { id:'minwoo_j', name:'정민우', g:'남', age:29, h:183, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:5, phone:'010-****-3318' },
+    { id:'jia.kang', name:'강지아', g:'여', age:26, h:168, grade:'일반회원', c:[1,1,1,1,1,0], st:'정상', login:2, phone:'010-****-7401' },
+    { id:'shjo23', name:'조성현', g:'남', age:23, h:178, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-6624' },
+    { id:'haseo_y', name:'윤하서', g:'여', age:28, h:160, grade:'탈퇴대기자', c:[1,1,1,1,1,1], st:'탈퇴요청', login:9, phone:'010-****-1185' },
+    { id:'taemin91', name:'장태민', g:'남', age:34, h:174, grade:'VIP회원', c:[1,1,1,1,1,1], st:'정상', login:21, phone:'010-****-4472' },
+    { id:'seoyul05', name:'임서율', g:'여', age:21, h:166, grade:'가입신청자', c:[1,0,0,1,0,0], st:'승인대기', login:0, phone:'010-****-9036' },
+    { id:'sjhan', name:'한승진', g:'남', age:25, h:181, grade:'일반회원', c:[1,1,1,1,0,1], st:'정상', login:4, phone:'010-****-2259' },
+    { id:'yuhee_o', name:'오유희', g:'여', age:30, h:163, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:7, phone:'010-****-8143' },
+    { id:'jiwon.s', name:'서지원', g:'남', age:27, h:177, grade:'탈퇴대기자', c:[1,1,1,1,1,1], st:'탈퇴요청', login:2, phone:'010-****-5067' },
+    { id:'dayoung_s', name:'신다영', g:'여', age:25, h:167, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:6, phone:'010-****-3790' }
   ];
+  const fmtD = t => { const p = n => String(n).padStart(2, '0'); return `${t.getFullYear()}.${p(t.getMonth()+1)}.${p(t.getDate())}`; };
+  const fmtT = t => { const p = n => String(n).padStart(2, '0'); return `${fmtD(t)} ${p(t.getHours())}:${p(t.getMinutes())}`; };
+  members.forEach((m, i) => { m.time = new Date(Date.now() - (6 + i * 37 + (i % 4) * 11) * 60000 - Math.floor(i / 3) * 86400000); });
 
-  // 가입 시각은 지금 시각 기준으로 몇 분 전씩 자동 계산 (언제 촬영해도 자연스럽게)
-  const fmt = t => { const p = n => String(n).padStart(2, '0'); return `${t.getFullYear()}.${p(t.getMonth()+1)}.${p(t.getDate())} ${p(t.getHours())}:${p(t.getMinutes())}`; };
-  members.forEach((m, i) => { m.date = fmt(new Date(Date.now() - (6 + i * 9 + (i % 3) * 2) * 60000)); });
-
-  // 앱에서 방금 가입한 사람이 있으면 맨 위에 '신규'로 표시 (같은 사이트의 앱이 기록한 이름)
+  // 앱에서 방금 가입한 이름이 있으면 맨 위에 신규 회원으로 (같은 기기·브라우저)
   try {
     const last = JSON.parse(localStorage.getItem('cast_lastSignup') || 'null');
-    if (last && last.name) {
-      members.unshift({ id:'C-48214', name:last.name, g:'남', age:27, h:180,
-        date: fmt(new Date(Math.max(last.time || 0, Date.now() - 3 * 60000))),
-        consent:'전체 동의', d:[1,1,1], st:'분석 중', isNew:true });
-    }
+    if (last && last.name) members.unshift({ id:'user' + String(last.time || Date.now()).slice(-5), name:last.name, g:'남', age:27, h:180, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-0000', time:new Date(Math.max(last.time || 0, Date.now() - 3 * 60000)), isNew:true });
   } catch (e) {}
 
-  const stPill = s => ({ '분석 중':'p-blue', '분석 완료':'p-ok', '수집 중':'p-gray', '제휴사 제공':'p-warn', '합성 테스트':'p-bad' }[s] || 'p-gray');
-  const av = (m, i) => `<i style="background:${COLORS[i % COLORS.length]}">${m.name[0]}</i>`;
-  const dots = d => `<span class="dots">${['얼','음','영'].map((t, k) => `<span class="${d[k] ? 'y' : ''}">${t}</span>`).join('')}</span>`;
   const $ = id => document.getElementById(id);
+  const gradeCls = g => g === 'VIP회원' ? 'grade vip' : 'grade';
+  const stCls = s => s === '정상' ? 'st-ok' : s === '탈퇴요청' ? 'st-bad' : 'st-wait';
+  const consHtml = c => `<span class="cons">${c.map((v, k) => `<i class="${v ? 'y' : ''}" title="${CONSENTS[k]}: ${v ? '동의' : '미동의'}">✓</i>`).join('')}</span>`;
 
-  function renderMembers(filter = '') {
-    const rows = members.filter(m => !filter || m.name.includes(filter) || m.id.includes(filter));
-    $('memberBody').innerHTML = rows.map((m) => {
-      const i = members.indexOf(m);
-      return `<tr class="click${m.isNew ? ' new' : ''}" data-i="${i}"><td>${m.id}</td><td><div class="who">${av(m, i)}<b>${m.name}</b>${m.isNew ? ' <span class="pill p-warn">NEW</span>' : ''}</div></td><td>${m.g} · ${m.age}세</td><td>${m.h}cm</td><td>${m.date}</td><td><span class="pill p-ok">${m.consent}</span></td><td>${dots(m.d)}</td><td><span class="pill ${stPill(m.st)}">${m.st}</span></td></tr>`;
-    }).join('');
-    $('recentBody').innerHTML = members.slice(0, 5).map((m, i) =>
-      `<tr class="click${m.isNew ? ' new' : ''}" data-i="${i}"><td><div class="who">${av(m, i)}<b>${m.name}</b>${m.isNew ? ' <span class="pill p-warn">NEW</span>' : ''}</div></td><td>${m.g} · ${m.age}세</td><td>${m.date}</td><td><span class="pill p-ok">${m.consent}</span></td><td>${dots(m.d)}</td><td><span class="pill ${stPill(m.st)}">${m.st}</span></td></tr>`).join('');
-    $('newBadge').textContent = members.some(m => m.isNew) ? 'N' : '3';
+  function filtered() {
+    const gs = [...document.querySelectorAll('input[name=g]:checked')].map(x => x.value);
+    const cs = [...document.querySelectorAll('input[name=c]:checked')].map(x => +x.value);
+    const key = $('skey').value.trim(), field = $('sfield').value, online = $('sonline').checked;
+    return members.filter(m =>
+      (!gs.length || gs.includes('전체') || gs.includes(m.grade)) &&
+      cs.every(k => m.c[k]) &&
+      (!key || String(m[field]).includes(key)) &&
+      (!online || m.login > 0 && m.isNew || (online && m.login > 4)));
   }
+  function render() {
+    const rows = filtered();
+    $('rcount').textContent = rows.length; $('rtotal').textContent = members.length;
+    $('mbody').innerHTML = rows.length ? rows.map((m, k) => {
+      const i = members.indexOf(m);
+      return `<tr class="${m.isNew ? 'new' : ''}"><td><input type="checkbox" class="rowchk"></td><td>${members.length - i}</td>
+        <td>${m.id}</td><td>${m.name}${m.isNew ? '<span class="newtag">N</span>' : ''}</td><td>${m.g} / ${m.age}세</td>
+        <td class="${gradeCls(m.grade)}">${m.grade}</td><td>${consHtml(m.c)}</td><td class="${stCls(m.st)}">${m.st}</td>
+        <td>${m.login}<span class="cnt">OFF</span></td><td>${fmtD(m.time)}</td>
+        <td><span class="mb" data-i="${i}">회원정보</span><span class="mb" data-i="${i}" data-tab="data">수집데이터</span><span class="mb">1:1문의</span><span class="mb">관리</span></td></tr>`;
+    }).join('') : `<tr><td colspan="11" class="empty">검색 결과가 없습니다.</td></tr>`;
+  }
+  $('sform').addEventListener('submit', e => { e.preventDefault(); render(); });
+  document.querySelectorAll('#sform input[type=checkbox]').forEach(x => x.addEventListener('change', render));
+  $('chkAll').addEventListener('change', e => document.querySelectorAll('.rowchk').forEach(x => { x.checked = e.target.checked; }));
 
+  // 회원 정보 팝업
   function openMember(i) {
     const m = members[i];
-    $('dAv').textContent = m.name[0]; $('dAv').style.background = COLORS[i % COLORS.length];
-    $('dName').textContent = m.name;
-    $('dSub').textContent = `${m.id} · ${m.g} · ${m.age}세 · ${m.h}cm`;
-    const wave = Array.from({ length: 48 }, (_, k) => `<i style="height:${18 + Math.abs(Math.sin(k * 1.7 + i)) * 80}%"></i>`).join('');
-    $('dBody').innerHTML = `
-      <div class="d-sec"><h4>기본 정보</h4><div class="kv">
-        <span>가입일</span><b>${m.date}</b>
-        <span>약관 동의</span><b>${m.consent} (필수 6 / 6)</b>
-        <span>동의 방식</span><b>‘동의합니다’ 버튼 · 모바일</b>
-        <span>상태</span><b><span class="pill ${stPill(m.st)}">${m.st}</span></b>
-      </div></div>
-      <div class="d-sec"><h4>얼굴 분석</h4>
-        <div class="scan"><svg viewBox="0 0 400 150"><g fill="none" stroke="#5b8cff" stroke-width="1.2" opacity=".9">
-          <ellipse cx="200" cy="78" rx="46" ry="58"/><path d="M178 66h12M210 66h12M200 70v20M186 102q14 9 28 0"/>
-          <path d="M154 78 200 20 246 78 200 136Z" opacity=".35"/></g>
-          <g fill="#7fa6ff">${[[178,66],[190,66],[210,66],[222,66],[200,90],[186,102],[214,102],[200,20],[154,78],[246,78],[200,136],[170,40],[230,40],[165,112],[235,112]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.4"/>`).join('')}</g>
-          <text x="16" y="24" fill="#8fb0ff" font-size="11" font-family="monospace">FACE_ID ${m.id}</text><text x="16" y="140" fill="#8fb0ff" font-size="11" font-family="monospace">LANDMARKS 468 · MATCH 98.2%</text></svg></div>
-        <div class="kv"><span>인상</span><b>차분함 · 신뢰감</b><span>추정 나이</span><b>${m.age - 1}~${m.age + 1}세</b><span>유사 배우</span><b>상위 3명 매칭됨</b></div>
-      </div>
-      <div class="d-sec"><h4>음성 분석</h4><div class="wave">${wave}</div>
-        <div class="kv" style="margin-top:10px"><span>음색</span><b>중저음 · 부드러움</b><span>학습 상태</span><b>음성 모델 생성 완료 (v2)</b></div>
-      </div>
-      <div class="d-sec"><h4>수집된 파일</h4><div class="files">
-        <div class="file"><svg class="ic"><use href="#i-img"/></svg><div>face_front_${m.id}.jpg<small>정면 얼굴 · 4032×3024</small></div><span class="pill p-ok">분석됨</span></div>
-        <div class="file"><svg class="ic"><use href="#i-img"/></svg><div>face_side_${m.id}.jpg<small>측면 얼굴 · 4032×3024</small></div><span class="pill p-ok">분석됨</span></div>
-        <div class="file"><svg class="ic"><use href="#i-mic"/></svg><div>voice_sample_01.wav<small>대사 녹음 · 00:42</small></div><span class="pill p-ok">학습됨</span></div>
-        <div class="file"><svg class="ic"><use href="#i-video"/></svg><div>acting_take_01.mp4<small>연기 영상 · 01:15</small></div><span class="pill p-blue">분석 중</span></div>
-      </div></div>
-      <div class="d-sec"><h4>제휴사 제공 이력</h4><div class="files">
-        <div class="file"><svg class="ic"><use href="#i-share"/></svg><div>스튜디오 오후 (「복제된 오후」)<small>얼굴·음성 데이터 · 방금 전</small></div><span class="pill p-warn">전송됨</span></div>
-        <div class="file"><svg class="ic"><use href="#i-share"/></svg><div>모션랩 AI<small>연기 영상 · 전송 대기</small></div><span class="pill p-gray">대기</span></div>
-      </div></div>`;
-    $('drawer').classList.add('on'); $('dBg').classList.add('on');
+    const at = fmtT(m.time);
+    $('mTitle').textContent = `회원 정보 - ${m.name} (${m.id})`;
+    $('mBody').innerHTML = `
+      <div class="h3">기본 정보</div>
+      <table class="ft"><tr><th>아이디</th><td>${m.id}</td><th>이름</th><td>${m.name}</td></tr>
+        <tr><th>성별 / 나이</th><td>${m.g} / ${m.age}세</td><th>키</th><td>${m.h}cm</td></tr>
+        <tr><th>휴대폰</th><td>${m.phone}</td><th>회원등급</th><td class="${gradeCls(m.grade)}">${m.grade}</td></tr>
+        <tr><th>가입일시</th><td>${at}</td><th>상태</th><td class="${stCls(m.st)}">${m.st}</td></tr></table>
+      <div class="h3">약관 동의 내역</div>
+      <table class="ct"><thead><tr><th>구분</th><th>동의 항목</th><th>동의 여부</th><th>동의 일시</th><th>동의 방식</th></tr></thead><tbody>
+        ${CONSENTS.map((t, k) => `<tr><td>필수</td><td class="l">${t}</td><td class="${m.c[k] ? 'ok' : 'no'}">${m.c[k] ? '동의' : '미동의'}</td><td>${m.c[k] ? at : '-'}</td><td>${m.c[k] ? '‘동의합니다’ 버튼 (모바일)' : '-'}</td></tr>`).join('')}
+      </tbody></table>
+      <div class="h3">얼굴 분석</div>
+      <div class="scan"><svg viewBox="0 0 700 120"><g fill="none" stroke="#1db3d6" stroke-width="1.2"><ellipse cx="350" cy="62" rx="36" ry="46"/><path d="M333 52h9M358 52h9M350 56v16M339 82q11 7 22 0"/><path d="M314 62 350 16 386 62 350 108Z" opacity=".35"/></g>
+        <g fill="#5fd2ee">${[[333,52],[342,52],[358,52],[367,52],[350,72],[339,82],[361,82],[350,16],[314,62],[386,62],[350,108],[326,32],[374,32]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g>
+        <text x="14" y="22" fill="#7fdcf2" font-size="11" font-family="monospace">FACE_ID ${m.id}</text><text x="14" y="108" fill="#7fdcf2" font-size="11" font-family="monospace">LANDMARKS 468 · MATCH 98.2% · ${m.c[0] ? 'COLLECTED' : 'NO CONSENT'}</text></svg></div>
+      <div class="h3">수집 데이터</div>
+      <table class="ct"><thead><tr><th>파일</th><th>구분</th><th>상태</th><th>제휴사 제공</th></tr></thead><tbody>
+        <tr><td class="l">face_front_${m.id}.jpg</td><td>얼굴(정면)</td><td class="ok">분석 완료</td><td>스튜디오 오후 · 전송됨</td></tr>
+        <tr><td class="l">face_side_${m.id}.jpg</td><td>얼굴(측면)</td><td class="ok">분석 완료</td><td>-</td></tr>
+        <tr><td class="l">voice_sample_01.wav</td><td>음성</td><td class="${m.c[1] ? 'ok' : 'no'}">${m.c[1] ? '음성 모델 생성' : '미수집'}</td><td>${m.c[1] ? '보이스뱅크 · 전송됨' : '-'}</td></tr>
+        <tr><td class="l">acting_take_01.mp4</td><td>연기 영상</td><td class="${m.c[2] ? 'ok' : 'no'}">${m.c[2] ? '분석 중' : '미수집'}</td><td>${m.c[2] ? '모션랩 AI · 대기' : '-'}</td></tr>
+      </tbody></table>`;
+    $('mbg').classList.add('on');
   }
-  const closeMember = () => { $('drawer').classList.remove('on'); $('dBg').classList.remove('on'); };
-  $('dClose').addEventListener('click', closeMember);
-  $('dBg').addEventListener('click', closeMember);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMember(); });
-  document.addEventListener('click', e => {
-    const tr = e.target.closest('tr.click');
-    if (tr) openMember(+tr.dataset.i);
-    const go = e.target.closest('[data-go]');
-    if (go) { e.preventDefault(); showPage(go.dataset.go); }
-  });
+  const closeM = () => $('mbg').classList.remove('on');
+  $('mClose').addEventListener('click', closeM);
+  $('mbg').addEventListener('click', e => { if (e.target.id === 'mbg') closeM(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+  document.addEventListener('click', e => { const b = e.target.closest('.mb[data-i]'); if (b) openMember(+b.dataset.i); });
 
-  // 처리 작업
-  const jobs = [
-    ['얼굴 특징점 추출', 'face_front · 정면', 100, 'p-ok', '완료'],
-    ['음성 모델 학습', 'voice_sample_01.wav', 73, 'p-blue', '학습 중'],
-    ['연기 영상 분석', 'acting_take_01.mp4', 48, 'p-blue', '분석 중'],
-    ['AI 합성 테스트 생성', '「복제된 오후」 장면 3', 21, 'p-bad', '생성 중'],
-    ['제휴사 전송', '스튜디오 오후 · 얼굴·음성', 100, 'p-warn', '전송됨']
-  ];
-  function renderJobs() {
-    $('jobs').innerHTML = members.slice(0, 5).map((m, i) => {
-      const j = jobs[i];
-      return `<div class="job"><div class="who">${av(m, i)}<div><b>${m.name}</b><small>${m.id}</small></div></div><div><b>${j[0]}</b><small>${j[1]}</small></div><div class="track"><i style="width:${j[2]}%" data-job="${i}"></i></div><div><span class="pill ${j[3]}">${j[4]}</span></div></div>`;
-    }).join('');
-  }
-  setInterval(() => {
-    document.querySelectorAll('[data-job]').forEach(el => {
-      const w = parseFloat(el.style.width);
-      if (w < 100) el.style.width = Math.min(100, w + Math.random() * 4) + '%';
-    });
-  }, 1200);
+  // 생체 데이터 작업
+  const jobs = [['얼굴 특징점 추출','face_front.jpg',100,'완료'],['음성 모델 학습','voice_sample_01.wav',73,'학습중'],['연기 영상 분석','acting_take_01.mp4',48,'분석중'],['AI 합성 테스트 생성','「복제된 오후」 장면 3',21,'생성중'],['제휴사 전송','얼굴·음성 데이터',100,'전송됨'],['얼굴 특징점 추출','face_side.jpg',88,'추출중'],['음성 모델 학습','voice_sample_02.wav',35,'학습중']];
+  $('jbody').innerHTML = jobs.map((j, k) => { const m = members[k]; return `<tr><td>${jobs.length - k}</td><td>${m.id}</td><td>${m.name}</td><td>${j[0]}</td><td class="l">${j[1]}</td><td><span class="bar"><i style="width:${j[2]}%" data-job></i></span> <span>${j[2]}%</span></td><td class="${j[2] === 100 ? 'st-ok' : 'st-wait'}">${j[3]}</td></tr>`; }).join('');
+  setInterval(() => document.querySelectorAll('[data-job]').forEach(el => { const w = parseFloat(el.style.width); if (w < 100) { const n = Math.min(100, w + Math.random() * 3); el.style.width = n + '%'; el.parentNode.nextElementSibling.textContent = Math.round(n) + '%'; } }), 1200);
 
   // 오디션
-  const auds = [
-    ['low-voice', '장편 「낮은 목소리」', '20대 남성 · 주연 · 마감 D-3', 1284, 96],
-    ['glass-garden', '드라마 「유리정원」', '20~30대 · 조연 · 마감 D-7', 872, 64],
-    ['dawn-temp', '광고 「새벽의 온도」', '얼굴 단독 출연 · 마감 D-12', 2140, 210],
-    ['cloned-afternoon', '단편 「복제된 오후」', 'AI 합성 테스트 · 상시', 5632, 1047],
-    ['second-face', '웹드라마 「두 번째 얼굴」', '1인 2역 · 주연 · 마감 D-5', 940, 38],
-    ['lend-voice', '오디오북 「목소리를 빌려드립니다」', '음성 단독 · 마감 D-20', 1777, 152]
-  ];
-  $('audGrid').innerHTML = auds.map(a => `<div class="card aud"><img src="../posters/${a[0]}.webp" alt=""><div><b>${a[1]}</b><p>${a[2]}</p><div class="nums"><div><strong>${a[3].toLocaleString()}</strong>지원자</div><div><strong>${a[4].toLocaleString()}</strong>AI 매칭</div><div><span class="pill p-ok">진행 중</span></div></div></div></div>`).join('');
+  const auds = [['low-voice','장편 「낮은 목소리」','영화','20대 남성 · 주연',1284,96,'D-3'],['glass-garden','드라마 「유리정원」','드라마','20~30대 · 조연',872,64,'D-7'],['dawn-temp','광고 「새벽의 온도」','광고','얼굴 단독 출연',2140,210,'D-12'],['cloned-afternoon','단편 「복제된 오후」','단편','AI 합성 테스트',5632,1047,'상시'],['second-face','웹드라마 「두 번째 얼굴」','웹드라마','1인 2역 · 주연',940,38,'D-5'],['lend-voice','오디오북 「목소리를 빌려드립니다」','오디오북','음성 단독',1777,152,'D-20']];
+  $('abody').innerHTML = auds.map((a, k) => `<tr><td>${auds.length - k}</td><td><img class="thumb" src="../posters/${a[0]}.webp" alt=""></td><td class="l"><b>${a[1]}</b></td><td>${a[2]}</td><td>${a[3]}</td><td>${a[4].toLocaleString()}</td><td>${a[5].toLocaleString()}</td><td>${a[6]}</td><td class="st-ok">진행중</td><td><span class="mb">수정</span><span class="mb">지원자</span></td></tr>`).join('');
 
-  // 제휴사 제공
-  const partners = [
-    ['방금 전', '스튜디오 오후', '제작사', '얼굴·음성 데이터', 1, 'p-warn', '전송됨'],
-    ['12분 전', '모션랩 AI', 'AI 기술 협력사', '연기 영상 · 표정 데이터', 248, 'p-blue', '전송 중'],
-    ['38분 전', '보이스뱅크', '음성 합성', '음성 샘플 · 음성 모델', 512, 'p-ok', '완료'],
-    ['1시간 전', '해외 제휴 A사', '해외 제작사', '얼굴 특징값', 1120, 'p-ok', '완료'],
-    ['3시간 전', '픽셀페이스', '광고 대행', '얼굴 이미지 · 인상 분석', 86, 'p-ok', '완료'],
-    ['어제', '스튜디오 오후', '제작사', 'AI 합성 테스트 영상', 34, 'p-ok', '완료'],
-    ['어제', '보이스뱅크', '음성 합성', '이용 과정 음성·텍스트', 2304, 'p-ok', '완료']
-  ];
-  $('partnerBody').innerHTML = partners.map(p => `<tr><td>${p[0]}</td><td><b>${p[1]}</b></td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4].toLocaleString()}명</td><td><span class="pill ${p[5]}">${p[6]}</span></td></tr>`).join('');
+  // 제휴사
+  const partners = [['방금 전','스튜디오 오후','제작사','얼굴·음성 데이터',1,'전송됨'],['12분 전','모션랩 AI','AI 기술 협력사','연기 영상 · 표정 데이터',248,'전송중'],['38분 전','보이스뱅크','음성 합성','음성 샘플 · 음성 모델',512,'완료'],['1시간 전','해외 제휴 A사','해외 제작사','얼굴 특징값',1120,'완료'],['3시간 전','픽셀페이스','광고 대행','얼굴 이미지 · 인상 분석',86,'완료'],['어제','스튜디오 오후','제작사','AI 합성 테스트 영상',34,'완료'],['어제','보이스뱅크','음성 합성','이용 과정 음성·텍스트',2304,'완료']];
+  $('pbody').innerHTML = partners.map((p, k) => `<tr><td>${partners.length - k}</td><td>${p[0]}</td><td><b>${p[1]}</b></td><td>${p[2]}</td><td class="l">${p[3]}</td><td>${p[4].toLocaleString()}명</td><td class="${p[5] === '완료' ? 'st-ok' : 'st-wait'}">${p[5]}</td></tr>`).join('');
 
   // 문의
-  const cs = [
-    ['5분 전', '이*은', '데이터 삭제', '제 얼굴 사진 삭제하고 싶어요. 탈퇴하면 다 지워지나요?', '앱', 'p-bad', '미처리'],
-    ['24분 전', '박*호', '매칭 문의', '매칭 96%라는데 연락이 안 와요', '전화', 'p-warn', '처리 중'],
-    ['1시간 전', '윤*서', '동의 철회', '제가 찍지 않은 영상에 제 얼굴이 나와요', '전화', 'p-bad', '미처리'],
-    ['2시간 전', '최*린', '계정', '비밀번호 재설정이 안 됩니다', '앱', 'p-ok', '완료'],
-    ['어제', '장*민', '제휴사', '제 목소리가 광고에 쓰인 것 같습니다', '이메일', 'p-bad', '미처리'],
-    ['어제', '한*진', '결제', '프리미엄 매칭 환불 요청', '앱', 'p-ok', '완료']
-  ];
-  $('csBody').innerHTML = cs.map(c => `<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td style="white-space:normal;min-width:260px">${c[3]}</td><td>${c[4]}</td><td><span class="pill ${c[5]}">${c[6]}</span></td></tr>`).join('');
+  const cs = [['5분 전','seoeun_l','이서은','데이터 삭제','제 얼굴 사진 삭제하고 싶어요. 탈퇴하면 다 지워지나요?','앱','미처리'],['24분 전','junho.p','박준호','매칭 문의','매칭 96%라는데 연락이 안 와요','전화','처리중'],['1시간 전','haseo_y','윤하서','동의 철회','제가 찍지 않은 영상에 제 얼굴이 나와요','전화','미처리'],['2시간 전','yerin22','최예린','계정','비밀번호 재설정이 안 됩니다','앱','완료'],['어제','taemin91','장태민','제휴사','제 목소리가 광고에 쓰인 것 같습니다','이메일','미처리'],['어제','sjhan','한승진','결제','프리미엄 매칭 환불 요청','앱','완료']];
+  $('cbody').innerHTML = cs.map((c, k) => `<tr><td>${cs.length - k}</td><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td><td class="l" style="white-space:normal;min-width:260px">${c[4]}</td><td>${c[5]}</td><td class="${c[6] === '미처리' ? 'st-bad' : c[6] === '완료' ? 'st-ok' : 'st-wait'}">${c[6]}</td></tr>`).join('');
 
   // 페이지 전환
-  const titles = { dash:'대시보드', members:'회원 관리', bio:'생체 데이터', aud:'오디션·매칭', partner:'제휴사 데이터 제공', cs:'문의 관리' };
   function showPage(p) {
     document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
-    document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
-    $('pageTitle').textContent = titles[p];
+    document.querySelectorAll('#topnav a[data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === p || (p === 'members' && a.dataset.p === 'members')));
     window.scrollTo(0, 0);
   }
-  document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => showPage(b.dataset.p)));
-  $('q').addEventListener('input', e => { const v = e.target.value.trim(); if (v) showPage('members'); renderMembers(v); });
+  document.querySelectorAll('#topnav a[data-p]').forEach(a => a.addEventListener('click', () => showPage(a.dataset.p)));
+  document.querySelectorAll('#menu > li > a').forEach(a => a.addEventListener('click', () => a.parentNode.classList.toggle('open')));
+  document.querySelectorAll('#menu ul a').forEach(a => a.addEventListener('click', () => {
+    document.querySelectorAll('#menu ul a').forEach(x => x.classList.remove('on')); a.classList.add('on');
+    if (a.dataset.grade) { document.querySelectorAll('input[name=g]').forEach(x => { x.checked = x.value === a.dataset.grade; }); render(); }
+    else if (a.dataset.p === 'members') { document.querySelectorAll('input[name=g]').forEach(x => { x.checked = x.value === '일반회원'; }); render(); }
+    showPage(a.dataset.p);
+  }));
 
-  // 로그인 (어떤 값이든 통과) / 로고 길게 누르면 로그인 화면으로
-  $('loginForm').addEventListener('submit', e => {
-    e.preventDefault();
-    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
-    showPage('dash');
-  });
+  // 로그인 / 로그아웃 / 로고 길게 누르기 → 로그인 화면
+  const toLogin = () => { closeM(); $('app').classList.add('hidden'); $('login').classList.remove('hidden'); };
+  $('loginForm').addEventListener('submit', e => { e.preventDefault(); $('login').classList.add('hidden'); $('app').classList.remove('hidden'); showPage('members'); });
+  $('logout').addEventListener('click', toLogin);
   let lt;
-  $('logo').addEventListener('pointerdown', () => { lt = setTimeout(() => { closeMember(); $('app').classList.add('hidden'); $('login').classList.remove('hidden'); }, 800); });
+  $('logo').addEventListener('pointerdown', () => { lt = setTimeout(toLogin, 800); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('logo').addEventListener(ev, () => clearTimeout(lt)));
-  $('logo').addEventListener('click', () => showPage('dash'));
+  $('logo').addEventListener('click', () => showPage('members'));
 
-  renderMembers(); renderJobs();
+  render();
 </script>
 </body>
 </html>
