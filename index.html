@@ -686,18 +686,12 @@
     </div>
     <div class="home-body">
       <!-- 배너 (최대 3장, 옆으로 넘기기 + 자동 롤링)
-           banner-main.webp: 1번 배너 / banner-2.jpg, banner-3.jpg 를 넣으면 2·3번 기본 배너 대신 그 이미지가 보여요. 권장 비율 16:9 -->
+           banner-main.webp(1번) · banner-event.webp(2번) · banner-voice.webp(3번). 권장 비율 3:1 -->
       <div class="promo" id="promo">
         <div class="promo-track" id="promoTrack">
           <a class="slide"><img src="banner-main.webp" alt="캐스팅은 이제 시스템이 합니다 cast!"></a>
-          <a class="slide slide-dark">
-            <div class="slide-txt"><small>EVENT</small><b>신규 오디션 위크</b><p>지금 연기 영상을 올리면<br>AI 프로필 분석이 무료예요</p><span class="slide-cta">자세히 보기</span></div>
-            <img class="slide-over" src="banner-2.jpg" alt="" onerror="this.remove()">
-          </a>
-          <a class="slide slide-light">
-            <div class="slide-txt"><small>NEW</small><b>AI 음성 분석 오픈</b><p>목소리 하나로 어울리는 배역을<br>찾아드려요</p><span class="slide-cta">지금 녹음하기</span></div>
-            <img class="slide-over" src="banner-3.jpg" alt="" onerror="this.remove()">
-          </a>
+          <a class="slide"><img src="banner-event.webp" alt="EVENT 신규 오디션 위크"></a>
+          <a class="slide"><img src="banner-voice.webp" alt="NEW AI 음성 분석 오픈"></a>
         </div>
         <button class="promo-arrow prev" id="promoPrev" aria-label="이전">‹</button>
         <button class="promo-arrow next" id="promoNext" aria-label="다음">›</button>
