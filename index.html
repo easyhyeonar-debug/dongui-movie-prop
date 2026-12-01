@@ -117,6 +117,76 @@
   }
   .terms-body .chap { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
 
+  /* 회원가입 */
+  .form { flex: 1; overflow-y: auto; margin: -8px 0 0; }
+  .field { display: block; margin-bottom: 14px; }
+  .field span { display: block; font-size: 13px; font-weight: 500; color: var(--sub); margin-bottom: 6px; }
+  .field input {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 14px; font-size: 16px; font-family: inherit; color: var(--text);
+    background: #fff; outline: none; -webkit-user-select: text; user-select: text;
+    transition: border-color .15s;
+  }
+  .field input::placeholder { color: #b6bbc3; }
+  .field input:focus { border-color: var(--accent); }
+
+  /* 홈 */
+  #home { margin-bottom: calc(-20px - env(safe-area-inset-bottom)); }
+  .home-head { display: flex; align-items: center; justify-content: space-between; }
+  .bell { width: 22px; height: 22px; position: relative; }
+  .bell::before {
+    content: ""; position: absolute; left: 3px; top: 2px; width: 16px; height: 15px;
+    border: 2px solid var(--text); border-radius: 8px 8px 3px 3px; box-sizing: border-box;
+  }
+  .bell::after {
+    content: ""; position: absolute; right: 1px; top: 0; width: 7px; height: 7px;
+    border-radius: 50%; background: #ff4d4f;
+  }
+  .home-body { flex: 1; overflow-y: auto; margin: 0 -24px; padding: 0 24px 20px; }
+  .hello { font-size: 23px; font-weight: 700; line-height: 1.4; margin: 24px 0 18px; letter-spacing: -0.02em; }
+  .ai-card {
+    background: linear-gradient(135deg, #2f6bff, #5b8cff); color: #fff;
+    border-radius: 18px; padding: 20px;
+  }
+  .ai-card small { opacity: .85; font-size: 13px; }
+  .ai-card b { display: block; font-size: 18px; margin: 4px 0 14px; }
+  .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 3px; transition: width 2.6s ease-out; }
+  .ai-steps { margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  .ai-steps li { opacity: .55; margin-top: 4px; transition: opacity .3s; }
+  .ai-steps li.ok { opacity: 1; }
+  .ai-steps li.ok::before { content: "✓ "; }
+  .sec { display: flex; justify-content: space-between; align-items: baseline; margin: 28px 0 12px; }
+  .sec h3 { margin: 0; font-size: 17px; }
+  .sec a { font-size: 13px; color: var(--sub); text-decoration: none; }
+  .aud { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .aud:last-child { border-bottom: 0; }
+  .thumb { width: 56px; height: 72px; border-radius: 10px; flex: none; }
+  .aud div { flex: 1; min-width: 0; }
+  .aud strong { display: block; font-size: 15px; margin-bottom: 3px; }
+  .aud p { margin: 0; font-size: 13px; color: var(--sub); }
+  .match { font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .profile {
+    background: var(--soft); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 14px;
+  }
+  .avatar { width: 46px; height: 46px; border-radius: 50%; background: #d6deeb; flex: none; }
+  .profile div { flex: 1; }
+  .profile strong { font-size: 15px; }
+  .profile p { margin: 2px 0 8px; font-size: 13px; color: var(--sub); }
+  .profile .bar { background: #dfe3ea; }
+  .profile .bar i { background: var(--accent); }
+  .tabbar {
+    display: flex; margin: 0 -24px; border-top: 1px solid var(--line); background: #fff;
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  }
+  .tabbar span { flex: 1; text-align: center; font-size: 11px; color: #9aa0a8; }
+  .tabbar span::before {
+    content: ""; display: block; width: 22px; height: 22px; margin: 0 auto 3px;
+    border-radius: 7px; background: #d5d9df;
+  }
+  .tabbar span.on { color: var(--text); font-weight: 700; }
+  .tabbar span.on::before { background: var(--accent); }
+
   /* 버튼 */
   .agree {
     margin-top: 16px; width: 100%; border: 0; border-radius: 14px;
@@ -147,9 +217,24 @@
 <body>
 <div class="app">
 
-  <!-- 1. 동의 화면 -->
-  <section class="screen active" id="consent">
-    <div class="brand" id="brand"><i></i>cast</div>
+  <!-- 1. 회원가입 화면 -->
+  <section class="screen active" id="signup">
+    <div class="brand reset-zone"><i></i>cast</div>
+    <h1>cast에 오신 걸<br>환영해요</h1>
+    <p class="lead">배우 프로필을 만들고 AI 캐스팅을 시작하세요.</p>
+    <div class="form">
+      <label class="field"><span>이름</span><input id="nameInput" type="text" placeholder="이름을 입력해 주세요" autocomplete="off"></label>
+      <label class="field"><span>이메일</span><input type="email" placeholder="example@cast.app" autocomplete="off"></label>
+      <label class="field"><span>비밀번호</span><input type="password" placeholder="영문, 숫자 포함 8자 이상" autocomplete="new-password"></label>
+      <label class="field"><span>휴대폰 번호</span><input type="tel" placeholder="010-0000-0000" autocomplete="off"></label>
+      <label class="field"><span>생년월일</span><input type="text" inputmode="numeric" placeholder="YYYY.MM.DD" autocomplete="off"></label>
+    </div>
+    <button class="agree" id="signupNext">다음</button>
+  </section>
+
+  <!-- 2. 약관 동의 화면 -->
+  <section class="screen" id="consent">
+    <div class="brand reset-zone" id="brand"><i></i>cast</div>
     <h1>서비스 이용을 위해<br>약관에 동의해 주세요</h1>
     <p class="lead">동의하시면 바로 시작할 수 있어요.</p>
 
@@ -281,14 +366,75 @@
     <div class="stamp" id="stamp"></div>
   </section>
 
+  <!-- 3. 홈(메인) 화면 -->
+  <section class="screen" id="home">
+    <div class="home-head">
+      <div class="brand reset-zone"><i></i>cast</div>
+      <span class="bell" aria-label="알림"></span>
+    </div>
+    <div class="home-body">
+      <div class="hello"><span id="helloName">배우</span>님,<br>오늘의 배역을 찾고 있어요</div>
+
+      <div class="ai-card">
+        <small>AI 캐스팅 분석</small>
+        <b id="aiTitle">프로필을 분석하고 있어요</b>
+        <div class="bar"><i id="aiBar"></i></div>
+        <ul class="ai-steps" id="aiSteps">
+          <li>얼굴 특징 분석</li>
+          <li>음성 패턴 분석</li>
+          <li>연기 스타일 매칭</li>
+        </ul>
+      </div>
+
+      <div class="sec"><h3>나에게 맞는 오디션</h3><a>전체보기</a></div>
+      <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#c9d6ff,#8aa4f0)"></span><div><strong>장편 「낮은 목소리」</strong><p>20대 여성 · 주연 · 마감 D-3</p></div><span class="match">매칭 96%</span></div>
+      <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#ffe1c9,#f0aa7a)"></span><div><strong>드라마 「유리정원」</strong><p>20~30대 · 조연 · 마감 D-7</p></div><span class="match">매칭 91%</span></div>
+      <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#d3f1e2,#7cc6a1)"></span><div><strong>광고 「새벽의 온도」</strong><p>얼굴 단독 출연 · 마감 D-12</p></div><span class="match">매칭 88%</span></div>
+      <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#e6dcff,#a690e8)"></span><div><strong>단편 「복제된 오후」</strong><p>AI 합성 테스트 · 상시 모집</p></div><span class="match">매칭 84%</span></div>
+
+      <div class="sec"><h3>내 프로필</h3><a>수정</a></div>
+      <div class="profile">
+        <span class="avatar"></span>
+        <div><strong>프로필 완성도 72%</strong><p>연기 영상을 1개 더 올리면 매칭률이 올라가요</p><div class="bar"><i style="width:72%;transition:none"></i></div></div>
+      </div>
+    </div>
+    <nav class="tabbar">
+      <span class="on">홈</span><span>오디션</span><span>매칭</span><span>마이</span>
+    </nav>
+  </section>
+
 </div>
 <script>
-  // 촬영용 소품: '동의합니다'는 항상 눌리며, 체크가 안 된 항목은 자동으로 모두 체크된 뒤 완료 화면으로 넘어갑니다.
-  // 초기화: 완료 화면을 길게 누르거나(0.8초), 상단 로고를 두 번 탭.
+  // 촬영용 소품. 흐름: 회원가입 → 약관 동의 → (완료) → 홈
+  // 버튼은 입력/체크 여부와 상관없이 항상 넘어갑니다.
+  // 처음으로 초기화: 상단 cast 로고를 길게 누르기(0.8초) 또는 두 번 탭, 완료 화면 길게 누르기.
   const all = document.getElementById('all');
   const items = [...document.querySelectorAll('#list li')];
+  const signup = document.getElementById('signup');
   const consent = document.getElementById('consent');
   const done = document.getElementById('done');
+  const home = document.getElementById('home');
+  const show = el => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s === el));
+    document.activeElement && document.activeElement.blur();
+  };
+
+  document.getElementById('signupNext').addEventListener('click', () => {
+    const n = document.getElementById('nameInput').value.trim();
+    document.getElementById('helloName').textContent = n || '배우';
+    show(consent);
+  });
+
+  function showHome() {
+    show(home);
+    const bar = document.getElementById('aiBar');
+    const steps = [...document.querySelectorAll('#aiSteps li')];
+    bar.style.width = '0'; steps.forEach(s => s.classList.remove('ok'));
+    document.getElementById('aiTitle').textContent = '프로필을 분석하고 있어요';
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = '100%'; }));
+    steps.forEach((s, i) => setTimeout(() => s.classList.add('ok'), 700 + i * 800));
+    setTimeout(() => { document.getElementById('aiTitle').textContent = '맞춤 배역 4건을 찾았어요'; }, 2800);
+  }
 
   const sync = () => all.classList.toggle('on', items.every(li => li.classList.contains('on')));
   items.forEach(li => li.addEventListener('click', () => { li.classList.toggle('on'); sync(); }));
@@ -302,9 +448,10 @@
     const d = new Date(), p = n => String(n).padStart(2, '0');
     document.getElementById('stamp').textContent =
       `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())} 동의`;
-    consent.classList.remove('active');
-    done.classList.add('active');
+    show(done);
     if (navigator.vibrate) navigator.vibrate(30);
+    clearTimeout(window.__toHome);
+    window.__toHome = setTimeout(showHome, 1600);
   }
 
   // 자세히 보기 / 각 항목의 › → 약관 상세 화면 (해당 조항으로 이동)
@@ -339,15 +486,17 @@
   });
 
   function reset() {
+    clearTimeout(window.__toHome);
     items.forEach(li => li.classList.remove('on')); sync();
-    done.classList.remove('active');
-    terms.classList.remove('active');
-    consent.classList.add('active');
+    document.querySelectorAll('#signup input').forEach(i => { i.value = ''; });
+    show(signup);
   }
-  let t;
-  done.addEventListener('pointerdown', () => { t = setTimeout(reset, 800); });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => done.addEventListener(e, () => clearTimeout(t)));
-  document.getElementById('brand').addEventListener('dblclick', reset);
+  [done, ...document.querySelectorAll('.reset-zone')].forEach(el => {
+    let t;
+    el.addEventListener('pointerdown', () => { t = setTimeout(reset, 800); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => el.addEventListener(e, () => clearTimeout(t)));
+    if (el !== done) el.addEventListener('dblclick', reset);
+  });
 </script>
 </body>
 </html>
