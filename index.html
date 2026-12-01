@@ -164,10 +164,7 @@
   .aud:last-child { border-bottom: 0; }
   .thumb {
     width: 56px; height: 72px; border-radius: 10px; flex: none; position: relative; overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 40%, rgba(255,255,255,.55) 0 17%, transparent 18%),
-      radial-gradient(ellipse 46% 34% at 50% 100%, rgba(255,255,255,.45) 0 98%, transparent 100%),
-      var(--g);
+    background: var(--g) center / cover no-repeat, #e6eaf2;
   }
   .thumb em { display: none; }
   .hero-sub { font-size: 14px; color: var(--sub); margin: -8px 0 18px; line-height: 1.55; }
@@ -201,7 +198,7 @@
   }
   .act li:first-child::before { background: #ff4d4f; }
   .act time { font-size: 12px; color: #9aa0a8; white-space: nowrap; }
-  .promo { position: relative; margin-top: 14px; }
+  .promo { position: relative; margin-top: 16px; }
   .promo-track {
     display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
     scrollbar-width: none; -webkit-overflow-scrolling: touch; border-radius: 16px;
@@ -312,14 +309,14 @@
     .home-body {
       margin: 0; padding: 0 max(40px, calc((100% - 1200px) / 2)) 0;
       display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 28px;
-      grid-template-areas: "hero hero" "quick quick" "stats stats" "promo promo" "aud side" "foot foot";
+      grid-template-areas: "promo promo" "hero hero" "quick quick" "stats stats" "aud side" "foot foot";
       align-content: start; align-items: start;
     }
 
     /* 상단 히어로 */
     .hero {
       grid-area: hero; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; align-items: center;
-      margin: 28px 0 0; padding: 44px 48px; border-radius: 28px;
+      margin: 20px 0 0; padding: 44px 48px; border-radius: 28px;
       background:
         radial-gradient(600px 300px at 90% -10%, rgba(47,107,255,.18), transparent 60%),
         radial-gradient(500px 260px at 0% 110%, rgba(166,144,232,.18), transparent 60%),
@@ -356,7 +353,7 @@
     .stat b { font-size: 28px; margin: 6px 0 4px; }
 
     /* 배너 캐러셀 */
-    .promo { grid-area: promo; margin-top: 20px; }
+    .promo { grid-area: promo; margin-top: 28px; }
     .promo-track { gap: 18px; border-radius: 22px; }
     .slide { flex-basis: 100%; aspect-ratio: auto; height: 340px; border-radius: 22px; }
     .slide-txt { left: 56px; }
@@ -418,7 +415,7 @@
     }
   }
   @media (min-width: 768px) and (max-width: 1099px) {
-    .home-body { grid-template-columns: 1fr; grid-template-areas: "hero" "quick" "stats" "promo" "aud" "side" "foot"; }
+    .home-body { grid-template-columns: 1fr; grid-template-areas: "promo" "hero" "quick" "stats" "aud" "side" "foot"; }
     .hero { grid-template-columns: 1fr; padding: 36px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .side { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
@@ -632,6 +629,26 @@
       <span class="bell" aria-label="알림"><svg class="ic"><use href="#i-bell"/></svg></span>
     </div>
     <div class="home-body">
+      <!-- 배너 (최대 3장, 옆으로 넘기기 + 자동 롤링)
+           banner-main.webp: 1번 배너 / banner-2.jpg, banner-3.jpg 를 넣으면 2·3번 기본 배너 대신 그 이미지가 보여요. 권장 비율 16:9 -->
+      <div class="promo" id="promo">
+        <div class="promo-track" id="promoTrack">
+          <a class="slide"><img src="banner-main.webp" alt="캐스팅은 이제 시스템이 합니다 cast!"></a>
+          <a class="slide slide-dark">
+            <div class="slide-txt"><small>EVENT</small><b>신규 오디션 위크</b><p>지금 연기 영상을 올리면<br>AI 프로필 분석이 무료예요</p><span class="slide-cta">자세히 보기</span></div>
+            <img class="slide-over" src="banner-2.jpg" alt="" onerror="this.remove()">
+          </a>
+          <a class="slide slide-light">
+            <div class="slide-txt"><small>NEW</small><b>AI 음성 분석 오픈</b><p>목소리 하나로 어울리는 배역을<br>찾아드려요</p><span class="slide-cta">지금 녹음하기</span></div>
+            <img class="slide-over" src="banner-3.jpg" alt="" onerror="this.remove()">
+          </a>
+        </div>
+        <button class="promo-arrow prev" id="promoPrev" aria-label="이전">‹</button>
+        <button class="promo-arrow next" id="promoNext" aria-label="다음">›</button>
+        <span class="promo-count" id="promoCount">1 / 3</span>
+        <div class="promo-dots" id="promoDots"></div>
+      </div>
+
       <div class="hero">
         <div class="hero-text">
           <div class="hello"><span class="js-name">배우</span>님, <br>오늘의 배역을 찾고 있어요</div>
@@ -666,35 +683,15 @@
         <div class="stat"><svg class="ic"><use href="#i-target"/></svg><small>분석 정확도</small><b>98.2%</b><em>얼굴·음성 기준</em></div>
       </div>
 
-      <!-- 배너 (최대 3장, 옆으로 넘기기 + 자동 롤링)
-           banner-main.webp: 1번 배너 / banner-2.jpg, banner-3.jpg 를 넣으면 2·3번 기본 배너 대신 그 이미지가 보여요. 권장 비율 16:9 -->
-      <div class="promo" id="promo">
-        <div class="promo-track" id="promoTrack">
-          <a class="slide"><img src="banner-main.webp" alt="캐스팅은 이제 시스템이 합니다 cast!"></a>
-          <a class="slide slide-dark">
-            <div class="slide-txt"><small>EVENT</small><b>신규 오디션 위크</b><p>지금 연기 영상을 올리면<br>AI 프로필 분석이 무료예요</p><span class="slide-cta">자세히 보기</span></div>
-            <img class="slide-over" src="banner-2.jpg" alt="" onerror="this.remove()">
-          </a>
-          <a class="slide slide-light">
-            <div class="slide-txt"><small>NEW</small><b>AI 음성 분석 오픈</b><p>목소리 하나로 어울리는 배역을<br>찾아드려요</p><span class="slide-cta">지금 녹음하기</span></div>
-            <img class="slide-over" src="banner-3.jpg" alt="" onerror="this.remove()">
-          </a>
-        </div>
-        <button class="promo-arrow prev" id="promoPrev" aria-label="이전">‹</button>
-        <button class="promo-arrow next" id="promoNext" aria-label="다음">›</button>
-        <span class="promo-count" id="promoCount">1 / 3</span>
-        <div class="promo-dots" id="promoDots"></div>
-      </div>
-
       <div class="aud-wrap">
       <div class="sec"><h3>나에게 맞는 오디션</h3><a>전체보기</a></div>
       <div class="aud-list">
-      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#c9d6ff,#8aa4f0)"><em>D-3</em></span><div><strong>장편 「낮은 목소리」</strong><p>20대 남성 · 주연 · 서울</p></div><span class="match">매칭 96%</span></div>
-      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#ffe1c9,#f0aa7a)"><em>D-7</em></span><div><strong>드라마 「유리정원」</strong><p>20~30대 · 조연 · 8부작</p></div><span class="match">매칭 91%</span></div>
-      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#d3f1e2,#7cc6a1)"><em>D-12</em></span><div><strong>광고 「새벽의 온도」</strong><p>얼굴 단독 출연 · 1회 촬영</p></div><span class="match">매칭 88%</span></div>
-      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#e6dcff,#a690e8)"><em>상시</em></span><div><strong>단편 「복제된 오후」</strong><p>AI 합성 테스트 · 촬영 없음</p></div><span class="match">매칭 84%</span></div>
-      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#ffd6e0,#e88aa3)"><em>D-5</em></span><div><strong>웹드라마 「두 번째 얼굴」</strong><p>1인 2역 · 주연 · 12부작</p></div><span class="match">매칭 82%</span></div>
-      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#fff1c2,#e3c25e)"><em>D-20</em></span><div><strong>오디오북 「목소리를 빌려드립니다」</strong><p>음성 단독 · 내레이션</p></div><span class="match">매칭 79%</span></div>
+      <div class="aud"><span class="thumb" style="--g:url(posters/p1.svg)"><em>D-3</em></span><div><strong>장편 「낮은 목소리」</strong><p>20대 남성 · 주연 · 서울</p></div><span class="match">매칭 96%</span></div>
+      <div class="aud"><span class="thumb" style="--g:url(posters/p2.svg)"><em>D-7</em></span><div><strong>드라마 「유리정원」</strong><p>20~30대 · 조연 · 8부작</p></div><span class="match">매칭 91%</span></div>
+      <div class="aud"><span class="thumb" style="--g:url(posters/p3.svg)"><em>D-12</em></span><div><strong>광고 「새벽의 온도」</strong><p>얼굴 단독 출연 · 1회 촬영</p></div><span class="match">매칭 88%</span></div>
+      <div class="aud"><span class="thumb" style="--g:url(posters/p4.svg)"><em>상시</em></span><div><strong>단편 「복제된 오후」</strong><p>AI 합성 테스트 · 촬영 없음</p></div><span class="match">매칭 84%</span></div>
+      <div class="aud"><span class="thumb" style="--g:url(posters/p5.svg)"><em>D-5</em></span><div><strong>웹드라마 「두 번째 얼굴」</strong><p>1인 2역 · 주연 · 12부작</p></div><span class="match">매칭 82%</span></div>
+      <div class="aud"><span class="thumb" style="--g:url(posters/p6.svg)"><em>D-20</em></span><div><strong>오디오북 「목소리를 빌려드립니다」</strong><p>음성 단독 · 내레이션</p></div><span class="match">매칭 79%</span></div>
       </div>
       </div>
 
@@ -702,7 +699,6 @@
         <div class="prof-wrap">
         <div class="sec"><h3>내 프로필</h3><a>수정</a></div>
         <div class="profile">
-          <span class="avatar"></span>
           <div>
             <strong><span class="js-name">배우</span></strong>
             <div class="chips"><span>20대</span><span>180cm</span><span>차분한 인상</span></div>
@@ -710,16 +706,6 @@
             <div class="bar"><i style="width:72%;transition:none"></i></div>
             <small class="pct">프로필 완성도 72%</small>
           </div>
-        </div>
-        </div>
-
-        <div class="report-wrap">
-        <div class="sec"><h3>AI 분석 리포트</h3><a>자세히</a></div>
-        <div class="report">
-          <div class="trait"><span>인상</span><b>차분함 · 신뢰감</b><div class="bar"><i style="width:87%;transition:none"></i></div></div>
-          <div class="trait"><span>음색</span><b>중저음 · 부드러움</b><div class="bar"><i style="width:74%;transition:none"></i></div></div>
-          <div class="trait"><span>감정 표현</span><b>절제형</b><div class="bar"><i style="width:92%;transition:none"></i></div></div>
-          <div class="trait"><span>대사 전달력</span><b>상위 12%</b><div class="bar"><i style="width:81%;transition:none"></i></div></div>
         </div>
         </div>
 
