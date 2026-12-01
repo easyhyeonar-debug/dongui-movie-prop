@@ -268,6 +268,19 @@
 
   .webnav { display: none; }
 
+  /* ===== 섹션 구분 (폰) : 섹션 사이 여백 + 회색 구분 띠 ===== */
+  @media (max-width: 767px) {
+    .hello { margin-top: 32px; }
+    .hero-sub { margin-bottom: 20px; }
+    .quick { margin-top: 28px; }
+    .aud-wrap::before, .prof-wrap::before, .act-wrap::before, .cs-wrap::before {
+      content: ""; display: block; height: 10px; background: var(--soft); margin: 36px -24px 0;
+    }
+    .sec { margin: 28px 0 14px; }
+    .aud-list { margin-top: 2px; }
+    .home-foot { margin-top: 36px; padding-top: 20px; }
+  }
+
   /* ===== 웹(PC·태블릿) 화면 ===== */
   @media (min-width: 768px) {
     html, body { background: var(--soft); }
