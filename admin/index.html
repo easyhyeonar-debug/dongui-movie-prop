@@ -221,7 +221,7 @@
       <li><a>통계</a><ul><li><a data-p="stats">가입·수집 통계</a></li></ul></li>
       <li><a>고객센터</a><ul><li><a data-p="cs">1:1 문의</a></li></ul></li>
     </ul>
-    <div class="cs-box"><b>고객센터</b>010-2612-3673<br>평일 10:00 ~ 18:00</div>
+    <div class="cs-box"><b>고객센터</b>010-2612-3673<br>평일 09:00 ~ 18:00</div>
     <a class="guide">관리자 운영 가이드 ›</a>
   </aside>
 
@@ -353,7 +353,7 @@
   const CONSENTS = ['얼굴 정보 수집 및 분석', '음성 정보 수집 및 분석', '연기 영상 분석', 'AI 기반 캐스팅 매칭', '오디션 테스트 콘텐츠 생성 및 활용', '서비스 이용 과정에서 생성되는 음성·텍스트 데이터 활용'];
   // 소품용 가짜 회원 (c: 동의 항목 6개, 1=동의)
   const members = [
-    { id:'donghoon.p', name:'박동훈', g:'남', age:28, h:180, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-3673' },
+    { id:'donghoon.p', name:'박동훈', g:'남', age:28, h:180, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-3673', dev:'PC' },
     { id:'kimdj94', name:'김도준', g:'남', age:26, h:174, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-2741' },
     { id:'seoeun_l', name:'이서은', g:'여', age:24, h:165, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:3, phone:'010-****-8812' },
     { id:'junho.p', name:'박준호', g:'남', age:31, h:176, grade:'VIP회원', c:[1,1,1,1,1,1], st:'정상', login:12, phone:'010-****-0937' },
@@ -420,10 +420,11 @@
       <table class="ft"><tr><th>아이디</th><td>${m.id}</td><th>이름</th><td>${m.name}</td></tr>
         <tr><th>성별 / 나이</th><td>${m.g} / ${m.age}세</td><th>키</th><td>${m.h}cm</td></tr>
         <tr><th>휴대폰</th><td>${m.phone}</td><th>회원등급</th><td class="${gradeCls(m.grade)}">${m.grade}</td></tr>
-        <tr><th>가입일시</th><td>${at}</td><th>상태</th><td class="${stCls(m.st)}">${m.st}</td></tr></table>
+        <tr><th>가입일시</th><td>${at}</td><th>상태</th><td class="${stCls(m.st)}">${m.st}</td></tr>
+        <tr><th>가입 환경</th><td colspan="3">${m.dev === 'PC' ? 'PC 웹 (Windows · Chrome)' : '모바일 앱 (iOS)'}</td></tr></table>
       <div class="h3">약관 동의 내역</div>
       <table class="ct"><thead><tr><th>구분</th><th>동의 항목</th><th>동의 여부</th><th>동의 일시</th><th>동의 방식</th></tr></thead><tbody>
-        ${CONSENTS.map((t, k) => `<tr><td>필수</td><td class="l">${t}</td><td class="${m.c[k] ? 'ok' : 'no'}">${m.c[k] ? '동의' : '미동의'}</td><td>${m.c[k] ? at : '-'}</td><td>${m.c[k] ? '‘동의합니다’ 버튼 (모바일)' : '-'}</td></tr>`).join('')}
+        ${CONSENTS.map((t, k) => `<tr><td>필수</td><td class="l">${t}</td><td class="${m.c[k] ? 'ok' : 'no'}">${m.c[k] ? '동의' : '미동의'}</td><td>${m.c[k] ? at : '-'}</td><td>${m.c[k] ? `‘동의합니다’ 버튼 (${m.dev === 'PC' ? 'PC 웹' : '모바일'})` : '-'}</td></tr>`).join('')}
       </tbody></table>
       <div class="h3">얼굴 분석</div>
       <div class="scan"><svg viewBox="0 0 700 120"><g fill="none" stroke="#1db3d6" stroke-width="1.2"><ellipse cx="350" cy="62" rx="36" ry="46"/><path d="M333 52h9M358 52h9M350 56v16M339 82q11 7 22 0"/><path d="M314 62 350 16 386 62 350 108Z" opacity=".35"/></g>
