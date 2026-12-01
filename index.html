@@ -200,6 +200,20 @@
   }
   .act li:first-child::before { background: #ff4d4f; }
   .act time { font-size: 12px; color: #9aa0a8; white-space: nowrap; }
+  .promo {
+    display: block; position: relative; margin-top: 14px; border-radius: 16px; overflow: hidden;
+    aspect-ratio: 2.8 / 1; cursor: pointer;
+    background: linear-gradient(120deg, #111418 0%, #26314d 55%, #2f6bff 130%);
+  }
+  .promo picture, .promo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .promo-default {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 0 18px; color: #fff;
+  }
+  .promo-default small { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #9db8ff; }
+  .promo-default b { display: block; font-size: 17px; margin: 2px 0 3px; }
+  .promo-default p { margin: 0; font-size: 12px; opacity: .8; line-height: 1.45; }
+  .promo-cta { display: none; }
   .home-foot { display: none; }
   .aud div { flex: 1; min-width: 0; }
   .aud strong { display: block; font-size: 15px; margin-bottom: 3px; }
@@ -269,7 +283,7 @@
     .home-body {
       margin: 0; padding: 0 max(40px, calc((100% - 1200px) / 2)) 0;
       display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 28px;
-      grid-template-areas: "hero hero" "stats stats" "aud side" "foot foot";
+      grid-template-areas: "hero hero" "stats stats" "promo promo" "aud side" "foot foot";
       align-content: start; align-items: start;
     }
 
@@ -299,6 +313,17 @@
     .stat { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 2px 12px rgba(17, 20, 24, .04); }
     .stat small { font-size: 13px; }
     .stat b { font-size: 28px; margin: 6px 0 4px; }
+
+    /* 배너 */
+    .promo { grid-area: promo; margin-top: 20px; border-radius: 22px; aspect-ratio: 6 / 1; }
+    .promo-default { padding: 0 48px; }
+    .promo-default small { font-size: 12px; }
+    .promo-default b { font-size: 26px; margin: 4px 0 6px; }
+    .promo-default p { font-size: 15px; }
+    .promo-cta {
+      display: inline-block; flex: none; background: #fff; color: var(--text);
+      font-size: 14px; font-weight: 700; padding: 12px 20px; border-radius: 12px;
+    }
 
     /* 오디션 카드 */
     .aud-wrap { grid-area: aud; }
@@ -337,7 +362,7 @@
     }
   }
   @media (min-width: 768px) and (max-width: 1099px) {
-    .home-body { grid-template-columns: 1fr; grid-template-areas: "hero" "stats" "aud" "side" "foot"; }
+    .home-body { grid-template-columns: 1fr; grid-template-areas: "hero" "stats" "promo" "aud" "side" "foot"; }
     .hero { grid-template-columns: 1fr; padding: 36px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .side { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
@@ -557,6 +582,18 @@
         <div class="stat"><small>캐스팅 제안</small><b>3건</b><em>새 제안 1</em></div>
         <div class="stat"><small>분석 정확도</small><b>98.2%</b><em>얼굴·음성 기준</em></div>
       </div>
+
+      <!-- 배너 자리: banner-pc.jpg(PC, 6:1) / banner-mobile.jpg(폰, 2.8:1) 파일을 넣으면 자동으로 그 이미지가 보여요. 없으면 기본 배너가 보여요. -->
+      <a class="promo">
+        <div class="promo-default">
+          <div><small>EVENT</small><b>신규 오디션 위크</b><p>지금 연기 영상을 올리면 AI 프로필 분석이 무료예요</p></div>
+          <span class="promo-cta">자세히 보기</span>
+        </div>
+        <picture>
+          <source media="(min-width: 768px)" srcset="banner-pc.jpg">
+          <img class="promo-img" src="banner-mobile.jpg" alt="" onerror="this.closest('picture').remove()">
+        </picture>
+      </a>
 
       <div class="aud-wrap">
       <div class="sec"><h3>나에게 맞는 오디션</h3><a>전체보기</a></div>
