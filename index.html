@@ -503,15 +503,18 @@
     show(consent);
   });
 
+  let homeTimers = [];
+  const clearHomeTimers = () => { homeTimers.forEach(clearTimeout); homeTimers = []; };
   function showHome() {
+    clearHomeTimers();
     show(home);
     const bar = document.getElementById('aiBar');
     const steps = [...document.querySelectorAll('#aiSteps li')];
     bar.style.width = '0'; steps.forEach(s => s.classList.remove('ok'));
     document.getElementById('aiTitle').textContent = '프로필을 분석하고 있어요';
     requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = '100%'; }));
-    steps.forEach((s, i) => setTimeout(() => s.classList.add('ok'), 700 + i * 800));
-    setTimeout(() => { document.getElementById('aiTitle').textContent = '맞춤 배역 4건을 찾았어요'; }, 2800);
+    steps.forEach((s, i) => homeTimers.push(setTimeout(() => s.classList.add('ok'), 700 + i * 800)));
+    homeTimers.push(setTimeout(() => { document.getElementById('aiTitle').textContent = '맞춤 배역 4건을 찾았어요'; }, 2800));
   }
 
   const sync = () => all.classList.toggle('on', items.every(li => li.classList.contains('on')));
@@ -565,6 +568,7 @@
 
   function reset() {
     clearTimeout(window.__toHome);
+    clearHomeTimers();
     items.forEach(li => li.classList.remove('on')); sync();
     document.querySelectorAll('#signup input').forEach(i => { i.value = ''; });
     show(signup);
