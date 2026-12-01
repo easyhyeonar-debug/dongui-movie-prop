@@ -526,6 +526,72 @@
     #offer { flex: none; width: 460px; margin: auto; background: #fff; border-radius: 24px; padding: 40px 40px 36px;
       box-shadow: 0 10px 40px rgba(17, 20, 24, .08); min-height: 600px; max-height: calc(100vh - 64px); }
   }
+
+  /* ===== 마이 (내 프로필) ===== */
+  #mypage { margin-top: calc(-20px - env(safe-area-inset-top)); margin-bottom: calc(-20px - env(safe-area-inset-bottom)); }
+  .my-body { flex: 1; overflow-y: auto; margin: 0 -24px; padding: 0 0 28px; background: var(--soft); }
+  .my-cover { height: 132px; background:
+      radial-gradient(420px 200px at 85% 0%, rgba(47,107,255,.45), transparent 70%),
+      radial-gradient(360px 180px at 0% 100%, rgba(166,144,232,.30), transparent 70%), #0d0f14; }
+  .my-wrap { padding: 0 16px; }
+  .my-card { background: #fff; border-radius: 18px; padding: 20px; margin-top: -64px; position: relative; box-shadow: 0 4px 20px rgba(17,20,24,.06); }
+  .my-share { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--sub); }
+  .my-share .ic { width: 20px; height: 20px; }
+  .my-ava { width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(160deg, #e3e8f1, #b9c4d8); display: grid; place-items: center; color: #fff; border: 4px solid #fff; box-shadow: 0 2px 10px rgba(17,20,24,.10); margin-top: -2px; }
+  .my-ava .ic { width: 50px; height: 50px; stroke: #fff; }
+  .my-name { font-size: 24px; font-weight: 700; margin: 14px 0 2px; letter-spacing: -0.02em; }
+  .my-role { color: var(--sub); font-size: 14px; margin: 0 0 14px; }
+  .my-info { list-style: none; margin: 0 0 16px; padding: 0; }
+  .my-info li { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 14px; color: #30353d; }
+  .my-info .ic { width: 18px; height: 18px; color: var(--text); flex: none; }
+  .my-btn { width: 100%; border: 0; border-radius: 12px; background: var(--soft); padding: 12px; font: inherit; font-size: 15px; font-weight: 500; color: var(--text); cursor: pointer; }
+  .my-box { background: #fff; border-radius: 18px; padding: 18px 20px; margin-top: 12px; box-shadow: 0 2px 12px rgba(17,20,24,.04); }
+  .my-box h4 { margin: 0 0 14px; font-size: 16px; font-weight: 700; }
+  .my-box h4 small { color: #9aa0a8; font-weight: 400; font-size: 13px; margin-left: 4px; }
+  .collab { display: flex; flex-wrap: wrap; gap: 8px; }
+  .collab i { width: 38px; height: 38px; border-radius: 50%; background-size: cover; background-position: center 25%; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line); }
+  .my-stats { list-style: none; margin: 0; padding: 0; }
+  .my-stats li { display: flex; align-items: center; gap: 12px; padding: 9px 0; font-size: 14px; }
+  .my-stats .ic { width: 20px; height: 20px; color: var(--sub); }
+  .my-stats b { margin-left: auto; font-weight: 500; color: var(--sub); }
+  .my-joined { display: flex; justify-content: space-between; color: #9aa0a8; font-size: 13px; padding: 14px 6px 0; }
+  .my-vids { background: #fff; border-radius: 18px; padding: 18px 16px 6px; margin: 12px 16px 0; box-shadow: 0 2px 12px rgba(17,20,24,.04); }
+  .my-count { display: inline-block; background: var(--soft); border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #30353d; margin-bottom: 14px; }
+  .vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .vid { min-width: 0; }
+  .vthumb { position: relative; aspect-ratio: 16/10; border-radius: 10px; overflow: hidden; background: #111 center 30% / cover no-repeat; }
+  .vthumb .pick { position: absolute; left: 8px; top: 8px; width: 40px; height: 40px; border-radius: 50%; background: #111; color: #fff; border: 2px solid #fff;
+    display: grid; place-items: center; text-align: center; font-size: 9px; font-weight: 800; line-height: 1.05; letter-spacing: .02em; }
+  .vthumb .dur { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.72); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px; }
+  .vid b { display: block; font-size: 14px; font-weight: 500; margin: 8px 0 2px; word-break: keep-all; line-height: 1.4; }
+  .vid time { font-size: 12px; color: #9aa0a8; }
+  .act-wrap .act { cursor: pointer; }
+  .act li.hot b { color: var(--accent); }
+  @media (max-width: 767px) {
+    .my-name { font-size: 26px; }
+    .my-role, .my-info li, .my-stats li { font-size: 16px; }
+    .my-box h4 { font-size: 18px; }
+    .vid b { font-size: 15px; }
+    .vid time { font-size: 13px; }
+    .my-btn { font-size: 16px; }
+  }
+  @media (min-width: 768px) {
+    #mypage { margin: 0; background: var(--soft); }
+    .my-body { margin: 0; padding: 0 0 48px; }
+    .my-cover { height: 300px; margin: 0 max(24px, calc((100% - 1240px) / 2)); border-radius: 0 0 24px 24px; }
+    .my-main { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 20px; align-items: start;
+      padding: 0 max(40px, calc((100% - 1200px) / 2)); margin-top: -140px; }
+    .my-wrap { padding: 0; }
+    .my-card { margin-top: 0; padding: 22px 24px; }
+    .my-vids { margin: 150px 0 0; padding: 20px 20px 12px; }
+    .vgrid { grid-template-columns: repeat(3, 1fr); gap: 22px 18px; }
+    .vid b { font-size: 14px; }
+  }
+  @media (min-width: 768px) and (max-width: 1099px) {
+    .my-main { grid-template-columns: 1fr; }
+    .my-vids { margin-top: 0; }
+    .vgrid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -534,6 +600,12 @@
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l2.5-4.5 15 0L21 8M8 3.5 10 8M13.5 3.5 15.5 8"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5.5 6.5-5.5s5.5 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.8 3 2.6 3.5 5.2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9.5a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5"/><path d="M10 19.5a2 2 0 0 0 4 0"/></symbol>
     <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></symbol>
@@ -777,8 +849,9 @@
 
         <div class="act-wrap">
         <div class="sec"><h3>최근 활동</h3></div>
-        <ul class="act">
-          <li><span><b>「복제된 오후」</b> 제작사가 내 프로필을 열람했어요</span><time>방금</time></li>
+        <ul class="act" id="actList">
+          <li class="hot"><span><b>「낮은 목소리」</b> 최종 캐스팅에 합격했어요</span><time>방금</time></li>
+          <li><span><b>「복제된 오후」</b> 제작사가 내 프로필을 열람했어요</span><time>1분 전</time></li>
           <li>음성 샘플 학습이 완료되었어요<time>3분 전</time></li>
           <li>얼굴 데이터 분석이 완료되었어요<time>5분 전</time></li>
           <li>약관 동의가 완료되었어요<time>6분 전</time></li>
@@ -799,6 +872,63 @@
     </div>
     <nav class="tabbar">
       <span class="on"><svg class="ic"><use href="#i-home"/></svg>홈</span><span><svg class="ic"><use href="#i-film"/></svg>오디션</span><span><svg class="ic"><use href="#i-spark"/></svg>매칭</span><span><svg class="ic"><use href="#i-user"/></svg>마이</span>
+    </nav>
+  </section>
+
+  <!-- 5. 마이 (내 프로필) -->
+  <section class="screen" id="mypage">
+    <div class="home-head">
+      <div class="brand reset-zone">CAST</div>
+      <nav class="webnav"><span>홈</span><span>오디션</span><span>매칭</span><span class="on">마이</span></nav>
+      <span class="bell" aria-label="알림"><svg class="ic"><use href="#i-bell"/></svg></span>
+    </div>
+    <div class="my-body">
+      <div class="my-cover"></div>
+      <div class="my-main">
+        <div class="my-wrap">
+          <div class="my-card">
+            <span class="my-share"><svg class="ic"><use href="#i-share"/></svg></span>
+            <div class="my-ava"><svg class="ic"><use href="#i-user"/></svg></div>
+            <div class="my-name js-name">배우</div>
+            <p class="my-role">배우 · 20대 · 180cm</p>
+            <ul class="my-info">
+              <li><svg class="ic"><use href="#i-pin"/></svg>서울, 대한민국</li>
+              <li><svg class="ic"><use href="#i-mail"/></svg><span class="js-email">actor@cast.app</span></li>
+              <li><svg class="ic"><use href="#i-link"/></svg>포트폴리오</li>
+              <li><svg class="ic"><use href="#i-insta"/></svg>Instagram</li>
+            </ul>
+            <button class="my-btn">프로필 편집</button>
+          </div>
+          <div class="my-box">
+            <h4>지원한 작품 <small>10</small></h4>
+            <div class="collab"><i style="background-image:url(posters/low-voice.webp)"></i><i style="background-image:url(posters/glass-garden.webp)"></i><i style="background-image:url(posters/dawn-temp.webp)"></i><i style="background-image:url(posters/cloned-afternoon.webp)"></i><i style="background-image:url(posters/second-face.webp)"></i><i style="background-image:url(posters/lend-voice.webp)"></i><i style="background-image:url(posters/glass-garden.webp)"></i><i style="background-image:url(posters/low-voice.webp)"></i><i style="background-image:url(posters/second-face.webp)"></i><i style="background-image:url(posters/dawn-temp.webp)"></i></div>
+          </div>
+          <div class="my-box">
+            <h4>활동</h4>
+            <ul class="my-stats">
+              <li><svg class="ic"><use href="#i-video"/></svg>연기 영상<b>6</b></li>
+              <li><svg class="ic"><use href="#i-users"/></svg>나를 본 제작사<b>38</b></li>
+              <li><svg class="ic"><use href="#i-target"/></svg>매칭된 배역<b>4</b></li>
+              <li><svg class="ic"><use href="#i-folder"/></svg>저장한 오디션<b>12</b></li>
+            </ul>
+          </div>
+          <div class="my-joined"><span>회원 가입일</span><span id="joinDate"></span></div>
+        </div>
+        <div class="my-vids">
+          <span class="my-count">연기 영상 6개</span>
+          <div class="vgrid">
+          <div class="vid"><div class="vthumb" style="background-image:url(posters/low-voice.webp)"><span class="pick">AI<br>PICK</span><span class="dur">04:12</span></div><b>「낮은 목소리」 지정 연기 – 1차</b><time>방금</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(posters/second-face.webp)"><span class="pick">AI<br>PICK</span><span class="dur">02:47</span></div><b>「두 번째 얼굴」 오디션 테이크</b><time>3일 전</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(posters/cloned-afternoon.webp)"><span class="dur">01:05</span></div><b>자기소개 영상 (1분)</b><time>1주 전</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(posters/glass-garden.webp)"><span class="pick">AI<br>PICK</span><span class="dur">03:30</span></div><b>독백 – 감정 전환 (분노→슬픔)</b><time>2주 전</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(posters/dawn-temp.webp)"><span class="dur">00:58</span></div><b>광고 리딩 테스트</b><time>3주 전</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(posters/lend-voice.webp)"><span class="dur">05:21</span></div><b>음성 샘플 녹음 – 낭독</b><time>1개월 전</time></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="tabbar">
+      <span><svg class="ic"><use href="#i-home"/></svg>홈</span><span><svg class="ic"><use href="#i-film"/></svg>오디션</span><span><svg class="ic"><use href="#i-spark"/></svg>매칭</span><span class="on"><svg class="ic"><use href="#i-user"/></svg>마이</span>
     </nav>
   </section>
 
@@ -840,6 +970,9 @@
   document.getElementById('signupNext').addEventListener('click', () => {
     const n = document.getElementById('nameInput').value.trim();
     document.querySelectorAll('.js-name').forEach(el => { el.textContent = n || '배우'; });
+    const em = document.querySelector('#signup input[type=email]').value.trim();
+    document.querySelectorAll('.js-email').forEach(el => { el.textContent = em || 'actor@cast.app'; });
+    const d = new Date(); document.getElementById('joinDate').textContent = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
     // 관리자 페이지(/admin/)의 회원 목록 맨 위에 '신규 가입'으로 보이게 기록 (같은 기기·브라우저에서만)
     try { if (n) localStorage.setItem('cast_lastSignup', JSON.stringify({ name: n, time: Date.now(), dev: matchMedia('(pointer: fine)').matches && innerWidth >= 768 ? 'PC' : 'MOBILE' })); } catch (e) {}
     show(consent);
@@ -913,10 +1046,18 @@
   const offer = document.getElementById('offer');
   const offerOk = document.getElementById('offerOk');
   const resetOffer = () => { offerOk.textContent = '캐스팅 수락'; offerOk.classList.remove('done'); };
-  document.querySelectorAll('.tabbar span:last-child, .webnav span:last-child').forEach(el => {
-    el.style.cursor = 'pointer';
-    el.addEventListener('click', () => { clearHomeTimers(); resetOffer(); show(offer); });
+  const mypage = document.getElementById('mypage');
+  let offerFrom = null;
+  const showMy = () => { clearHomeTimers(); show(mypage); mypage.querySelector('.my-body').scrollTop = 0; };
+  // 홈 · 마이 탭 이동 (홈/마이 화면 양쪽의 하단 탭바와 웹 상단 메뉴)
+  document.querySelectorAll('.tabbar, .webnav').forEach(nav => {
+    const t = nav.children;
+    t[0].style.cursor = t[3].style.cursor = 'pointer';
+    t[0].addEventListener('click', () => { if (!home.classList.contains('active')) showHome(); });
+    t[3].addEventListener('click', () => { if (!mypage.classList.contains('active')) showMy(); });
   });
+  // 최근 활동 → 캐스팅 합격 화면
+  document.getElementById('actList').addEventListener('click', () => { clearHomeTimers(); resetOffer(); show(offer); });
   document.getElementById('offerBack').addEventListener('click', showHome);
   offerOk.addEventListener('click', () => {
     if (navigator.vibrate) navigator.vibrate(30);
