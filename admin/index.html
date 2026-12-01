@@ -66,7 +66,7 @@
 
   /* 카드 */
   .grid { display: grid; gap: 16px; }
-  .kpis { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .kpis { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .card { background: var(--panel); border-radius: 16px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(17,20,24,.04); min-width: 0; }
   .kpi small { color: var(--sub); font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
   .kpi small .ic { color: var(--accent); width: 16px; height: 16px; }
@@ -351,13 +351,16 @@
     { id:'C-48200', name:'신*영', g:'여', age:25, h:167, date:'2026.12.01 11:20', consent:'전체 동의', d:[1,1,1], st:'제휴사 제공' }
   ];
 
+  // 가입 시각은 지금 시각 기준으로 몇 분 전씩 자동 계산 (언제 촬영해도 자연스럽게)
+  const fmt = t => { const p = n => String(n).padStart(2, '0'); return `${t.getFullYear()}.${p(t.getMonth()+1)}.${p(t.getDate())} ${p(t.getHours())}:${p(t.getMinutes())}`; };
+  members.forEach((m, i) => { m.date = fmt(new Date(Date.now() - (6 + i * 9 + (i % 3) * 2) * 60000)); });
+
   // 앱에서 방금 가입한 사람이 있으면 맨 위에 '신규'로 표시 (같은 사이트의 앱이 기록한 이름)
   try {
     const last = JSON.parse(localStorage.getItem('cast_lastSignup') || 'null');
     if (last && last.name) {
-      const t = new Date(last.time || Date.now()), p = n => String(n).padStart(2, '0');
       members.unshift({ id:'C-48214', name:last.name, g:'남', age:27, h:180,
-        date:`${t.getFullYear()}.${p(t.getMonth()+1)}.${p(t.getDate())} ${p(t.getHours())}:${p(t.getMinutes())}`,
+        date: fmt(new Date(Math.max(last.time || 0, Date.now() - 3 * 60000))),
         consent:'전체 동의', d:[1,1,1], st:'분석 중', isNew:true });
     }
   } catch (e) {}
