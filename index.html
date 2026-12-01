@@ -538,6 +538,7 @@
   .my-share { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--sub); }
   .my-share .ic { width: 20px; height: 20px; }
   .my-ava { width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(160deg, #e3e8f1, #b9c4d8); display: grid; place-items: center; color: #fff; border: 4px solid #fff; box-shadow: 0 2px 10px rgba(17,20,24,.10); margin-top: -2px; }
+  .my-ava img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
   .my-ava .ic { width: 50px; height: 50px; stroke: #fff; }
   .my-name { font-size: 24px; font-weight: 700; margin: 14px 0 2px; letter-spacing: -0.02em; }
   .my-role { color: var(--sub); font-size: 14px; margin: 0 0 14px; }
@@ -796,7 +797,7 @@
 
       <div class="hero">
         <div class="hero-text">
-          <div class="hello"><span class="js-name">배우</span>님, <br>오늘의 배역을 찾고 있어요</div>
+          <div class="hello"><span class="js-name">박동훈</span>님, <br>오늘의 배역을 찾고 있어요</div>
           <p class="hero-sub">AI가 얼굴·음성·연기를 분석해 지금 딱 맞는 배역을 찾아드려요.</p>
           <div class="hero-btns"><button class="btn-main">연기 영상 올리기</button><button class="btn-ghost">오디션 둘러보기</button></div>
         </div>
@@ -838,7 +839,7 @@
         <div class="sec"><h3>내 프로필</h3><a>수정</a></div>
         <div class="profile">
           <div>
-            <strong><span class="js-name">배우</span></strong>
+            <strong><span class="js-name">박동훈</span></strong>
             <div class="chips"><span>20대</span><span>180cm</span><span>차분한 인상</span></div>
             <p>연기 영상을 1개 더 올리면 매칭률이 올라가요</p>
             <div class="bar"><i style="width:72%;transition:none"></i></div>
@@ -888,12 +889,12 @@
         <div class="my-wrap">
           <div class="my-card">
             <span class="my-share"><svg class="ic"><use href="#i-share"/></svg></span>
-            <div class="my-ava"><svg class="ic"><use href="#i-user"/></svg></div>
-            <div class="my-name js-name">배우</div>
+            <div class="my-ava"><img src="actor/avatar.jpg" alt=""></div>
+            <div class="my-name js-name">박동훈</div>
             <p class="my-role">배우 · 20대 · 180cm</p>
             <ul class="my-info">
               <li><svg class="ic"><use href="#i-pin"/></svg>서울, 대한민국</li>
-              <li><svg class="ic"><use href="#i-mail"/></svg><span class="js-email">actor@cast.app</span></li>
+              <li><svg class="ic"><use href="#i-mail"/></svg><span class="js-email">donghoon.p@cast.app</span></li>
               <li><svg class="ic"><use href="#i-link"/></svg>포트폴리오</li>
               <li><svg class="ic"><use href="#i-insta"/></svg>Instagram</li>
             </ul>
@@ -917,11 +918,11 @@
         <div class="my-vids">
           <span class="my-count">연기 영상 6개</span>
           <div class="vgrid">
-          <div class="vid"><div class="vthumb" style="background-image:url(posters/low-voice.webp)"><span class="pick">AI<br>PICK</span><span class="dur">04:12</span></div><b>「낮은 목소리」 지정 연기 – 1차</b><time>방금</time></div>
-          <div class="vid"><div class="vthumb" style="background-image:url(posters/second-face.webp)"><span class="pick">AI<br>PICK</span><span class="dur">02:47</span></div><b>「두 번째 얼굴」 오디션 테이크</b><time>3일 전</time></div>
-          <div class="vid"><div class="vthumb" style="background-image:url(posters/cloned-afternoon.webp)"><span class="dur">01:05</span></div><b>자기소개 영상 (1분)</b><time>1주 전</time></div>
-          <div class="vid"><div class="vthumb" style="background-image:url(posters/glass-garden.webp)"><span class="pick">AI<br>PICK</span><span class="dur">03:30</span></div><b>독백 – 감정 전환 (분노→슬픔)</b><time>2주 전</time></div>
-          <div class="vid"><div class="vthumb" style="background-image:url(posters/dawn-temp.webp)"><span class="dur">00:58</span></div><b>광고 리딩 테스트</b><time>3주 전</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(actor/dark.jpg);background-position:center 30%"><span class="pick">AI<br>PICK</span><span class="dur">04:12</span></div><b>「낮은 목소리」 지정 연기 – 1차</b><time>방금</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(actor/black.jpg);background-position:center 35%"><span class="pick">AI<br>PICK</span><span class="dur">02:47</span></div><b>「두 번째 얼굴」 오디션 테이크</b><time>3일 전</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(actor/white.jpg);background-position:center 25%"><span class="dur">01:05</span></div><b>자기소개 영상 (1분)</b><time>1주 전</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(actor/black.jpg);background-position:center 20%"><span class="pick">AI<br>PICK</span><span class="dur">03:30</span></div><b>독백 – 감정 전환 (분노→슬픔)</b><time>2주 전</time></div>
+          <div class="vid"><div class="vthumb" style="background-image:url(actor/full.jpg);background-position:center 20%"><span class="dur">00:58</span></div><b>광고 리딩 테스트</b><time>3주 전</time></div>
           <div class="vid"><div class="vthumb" style="background-image:url(posters/lend-voice.webp)"><span class="dur">05:21</span></div><b>음성 샘플 녹음 – 낭독</b><time>1개월 전</time></div>
           </div>
         </div>
@@ -936,7 +937,7 @@
   <section class="screen" id="offer">
     <button class="back" id="offerBack" aria-label="뒤로">‹</button>
     <div class="offer-tag">캐스팅 합격</div>
-    <h2>제작사에서 <span class="js-name">배우</span>님을<br>최종 캐스팅했습니다.</h2>
+    <h2>제작사에서 <span class="js-name">박동훈</span>님을<br>최종 캐스팅했습니다.</h2>
     <dl class="offer-box">
       <dt>작품</dt><dd>장편 「낮은 목소리」</dd>
       <dt>배역</dt><dd>주연 · 20대 남성</dd>
@@ -969,9 +970,9 @@
 
   document.getElementById('signupNext').addEventListener('click', () => {
     const n = document.getElementById('nameInput').value.trim();
-    document.querySelectorAll('.js-name').forEach(el => { el.textContent = n || '배우'; });
+    document.querySelectorAll('.js-name').forEach(el => { el.textContent = n || '박동훈'; });
     const em = document.querySelector('#signup input[type=email]').value.trim();
-    document.querySelectorAll('.js-email').forEach(el => { el.textContent = em || 'actor@cast.app'; });
+    document.querySelectorAll('.js-email').forEach(el => { el.textContent = em || 'donghoon.p@cast.app'; });
     const d = new Date(); document.getElementById('joinDate').textContent = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
     // 관리자 페이지(/admin/)의 회원 목록 맨 위에 '신규 가입'으로 보이게 기록 (같은 기기·브라우저에서만)
     try { if (n) localStorage.setItem('cast_lastSignup', JSON.stringify({ name: n, time: Date.now(), dev: matchMedia('(pointer: fine)').matches && innerWidth >= 768 ? 'PC' : 'MOBILE' })); } catch (e) {}

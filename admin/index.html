@@ -432,7 +432,7 @@
         ${CONSENTS.map((t, k) => `<tr><td>필수</td><td class="l">${t}</td><td class="${m.c[k] ? 'ok' : 'no'}">${m.c[k] ? '동의' : '미동의'}</td><td>${m.c[k] ? at : '-'}</td><td>${m.c[k] ? `‘동의합니다’ 버튼 (${m.dev === 'PC' ? 'PC 웹' : '모바일'})` : '-'}</td></tr>`).join('')}
       </tbody></table>
       <div class="h3">얼굴 분석</div>
-      <div class="scan"><svg viewBox="0 0 700 120"><g fill="none" stroke="#1db3d6" stroke-width="1.2"><ellipse cx="350" cy="62" rx="36" ry="46"/><path d="M333 52h9M358 52h9M350 56v16M339 82q11 7 22 0"/><path d="M314 62 350 16 386 62 350 108Z" opacity=".35"/></g>
+      <div class="scan"><svg viewBox="0 0 700 120">${m.id === 'donghoon.p' ? '<defs><clipPath id="fc"><ellipse cx="350" cy="62" rx="36" ry="46"/></clipPath></defs><image href="../actor/avatar.jpg" x="298" y="10" width="104" height="104" clip-path="url(#fc)" preserveAspectRatio="xMidYMid slice" opacity=".9"/>' : ''}<g fill="none" stroke="#1db3d6" stroke-width="1.2"><ellipse cx="350" cy="62" rx="36" ry="46"/><path d="M333 52h9M358 52h9M350 56v16M339 82q11 7 22 0"/><path d="M314 62 350 16 386 62 350 108Z" opacity=".35"/></g>
         <g fill="#5fd2ee">${[[333,52],[342,52],[358,52],[367,52],[350,72],[339,82],[361,82],[350,16],[314,62],[386,62],[350,108],[326,32],[374,32]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g>
         <text x="14" y="22" fill="#7fdcf2" font-size="11" font-family="monospace">FACE_ID ${m.id}</text><text x="14" y="108" fill="#7fdcf2" font-size="11" font-family="monospace">LANDMARKS 468 · MATCH 98.2% · ${m.c[0] ? 'COLLECTED' : 'NO CONSENT'}</text></svg></div>
       <div class="h3">수집 데이터</div>
