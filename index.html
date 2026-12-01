@@ -187,6 +187,70 @@
   .tabbar span.on { color: var(--text); font-weight: 700; }
   .tabbar span.on::before { background: var(--accent); }
 
+  .webnav { display: none; }
+
+  /* ===== 웹(PC·태블릿) 화면 ===== */
+  @media (min-width: 768px) {
+    html, body { background: var(--soft); }
+    .app { max-width: none; padding: 0; }
+
+    /* 가입·동의·약관·완료: 가운데 카드 */
+    #signup, #consent, #terms, #done {
+      flex: none; width: 460px; margin: auto;
+      background: #fff; border-radius: 24px; padding: 40px 40px 36px;
+      box-shadow: 0 10px 40px rgba(17, 20, 24, .08);
+      max-height: calc(100vh - 64px);
+    }
+    #terms { height: min(860px, calc(100vh - 64px)); }
+    #done { min-height: 440px; }
+    .topbar { margin: -12px -14px 0; }
+    .form { overflow: visible; flex: none; margin-bottom: 8px; }
+    .list { flex: none; }
+    #signup.active, #consent.active { overflow-y: auto; }
+
+    /* 홈: 웹 서비스 레이아웃 */
+    #home { margin: 0; background: var(--soft); }
+    .home-head {
+      background: #fff; border-bottom: 1px solid var(--line);
+      padding: 18px max(40px, calc((100% - 1120px) / 2));
+      gap: 40px; justify-content: flex-start;
+    }
+    .home-head .brand { font-size: 18px; color: var(--text); }
+    .home-head .bell { margin-left: auto; }
+    .webnav { display: flex; gap: 28px; }
+    .webnav span { font-size: 15px; color: var(--sub); cursor: pointer; }
+    .webnav span.on { color: var(--text); font-weight: 700; }
+    .tabbar { display: none; }
+
+    .home-body {
+      margin: 0; padding: 36px max(40px, calc((100% - 1120px) / 2)) 60px;
+      display: grid; grid-template-columns: 360px 1fr; gap: 0 32px;
+      grid-template-areas: "hello hello" "ai aud" "prof aud";
+      align-content: start; align-items: start;
+    }
+    .hello { grid-area: hello; font-size: 30px; margin: 0 0 28px; }
+    .hello br { display: none; }
+    .ai-wrap { grid-area: ai; }
+    .ai-card { padding: 26px; }
+    .prof-wrap { grid-area: prof; }
+    .profile { background: #fff; }
+    .aud-wrap { grid-area: aud; }
+    .aud-wrap .sec { margin-top: 0; }
+    .aud-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .aud {
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: #fff; border: 0; border-radius: 16px; padding: 0; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(17, 20, 24, .05);
+    }
+    .aud .thumb { width: 100%; height: 150px; border-radius: 0; }
+    .aud div { padding: 16px 18px 4px; }
+    .aud .match { padding: 0 18px 16px; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .home-body { grid-template-columns: 1fr; grid-template-areas: "hello" "ai" "aud" "prof"; }
+    .aud-wrap .sec { margin-top: 28px; }
+  }
+
   /* 버튼 */
   .agree {
     margin-top: 16px; width: 100%; border: 0; border-radius: 14px;
@@ -370,11 +434,13 @@
   <section class="screen" id="home">
     <div class="home-head">
       <div class="brand reset-zone"><i></i>cast</div>
+      <nav class="webnav"><span class="on">홈</span><span>오디션</span><span>매칭</span><span>마이</span></nav>
       <span class="bell" aria-label="알림"></span>
     </div>
     <div class="home-body">
       <div class="hello"><span id="helloName">배우</span>님,<br>오늘의 배역을 찾고 있어요</div>
 
+      <div class="ai-wrap">
       <div class="ai-card">
         <small>AI 캐스팅 분석</small>
         <b id="aiTitle">프로필을 분석하고 있어요</b>
@@ -385,17 +451,24 @@
           <li>연기 스타일 매칭</li>
         </ul>
       </div>
+      </div>
 
+      <div class="aud-wrap">
       <div class="sec"><h3>나에게 맞는 오디션</h3><a>전체보기</a></div>
+      <div class="aud-list">
       <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#c9d6ff,#8aa4f0)"></span><div><strong>장편 「낮은 목소리」</strong><p>20대 여성 · 주연 · 마감 D-3</p></div><span class="match">매칭 96%</span></div>
       <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#ffe1c9,#f0aa7a)"></span><div><strong>드라마 「유리정원」</strong><p>20~30대 · 조연 · 마감 D-7</p></div><span class="match">매칭 91%</span></div>
       <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#d3f1e2,#7cc6a1)"></span><div><strong>광고 「새벽의 온도」</strong><p>얼굴 단독 출연 · 마감 D-12</p></div><span class="match">매칭 88%</span></div>
       <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#e6dcff,#a690e8)"></span><div><strong>단편 「복제된 오후」</strong><p>AI 합성 테스트 · 상시 모집</p></div><span class="match">매칭 84%</span></div>
+      </div>
+      </div>
 
+      <div class="prof-wrap">
       <div class="sec"><h3>내 프로필</h3><a>수정</a></div>
       <div class="profile">
         <span class="avatar"></span>
         <div><strong>프로필 완성도 72%</strong><p>연기 영상을 1개 더 올리면 매칭률이 올라가요</p><div class="bar"><i style="width:72%;transition:none"></i></div></div>
+      </div>
       </div>
     </div>
     <nav class="tabbar">
