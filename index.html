@@ -855,7 +855,6 @@
         <div class="act-wrap">
         <div class="sec"><h3>최근 활동</h3></div>
         <ul class="act" id="actList">
-          <li class="hot" data-offer="cast"><span><b>「CONSENSUS」</b> 최종 캐스팅 알림이 도착했어요</span><time>방금</time></li>
           <li class="hot" data-offer="aud"><span><b>「CONSENSUS」</b> 에서 내 프로필을 확인했어요</span><time>3일 전</time></li>
           <li><span><b>「복제된 오후」</b> 제작사가 내 프로필을 확인했어요</span><time>4일 전</time></li>
           <li><span><b>「유리정원」</b> 제작사가 내 프로필을 확인했어요</span><time>5일 전</time></li>
@@ -1083,6 +1082,11 @@
     t[3].addEventListener('click', () => { if (!mypage.classList.contains('active')) showMy(); });
   });
   // 최근 활동 → 캐스팅 합격 화면
+  // 상단 종(알림) → 캐스팅 알림 화면
+  document.querySelectorAll('.bell').forEach(b => {
+    b.style.cursor = 'pointer';
+    b.addEventListener('click', () => openOffer('cast'));
+  });
   document.querySelectorAll('#actList li[data-offer]').forEach(li => {
     li.style.cursor = 'pointer';
     li.addEventListener('click', () => openOffer(li.dataset.offer));
