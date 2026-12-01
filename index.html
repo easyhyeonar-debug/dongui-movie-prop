@@ -772,8 +772,8 @@
   <!-- 2. 완료 화면 -->
   <section class="screen" id="done">
     <div class="badge"></div>
-    <h2>동의가 완료되었습니다</h2>
-    <p>이제 서비스를 이용할 수 있어요.</p>
+    <h2 id="doneTitle">동의가 완료되었습니다</h2>
+    <p id="doneSub">이제 서비스를 이용할 수 있어요.</p>
     <div class="stamp" id="stamp"></div>
   </section>
 
@@ -1009,10 +1009,13 @@
     sync();
   });
 
-  function showDone() {
+  // 완료 화면: 약관 동의 · 오디션/캐스팅 수락 공용
+  function showDone(title = '동의가 완료되었습니다', sub = '이제 서비스를 이용할 수 있어요.', word = '동의') {
     const d = new Date(), p = n => String(n).padStart(2, '0');
+    document.getElementById('doneTitle').textContent = title;
+    document.getElementById('doneSub').textContent = sub;
     document.getElementById('stamp').textContent =
-      `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())} 동의`;
+      `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())} ${word}`;
     show(done);
     if (navigator.vibrate) navigator.vibrate(30);
     clearTimeout(window.__toHome);
@@ -1093,9 +1096,11 @@
   });
   document.getElementById('offerBack').addEventListener('click', showHome);
   offerOk.addEventListener('click', () => {
+    if (offerOk.classList.contains('done')) return;
     if (navigator.vibrate) navigator.vibrate(30);
     offerOk.textContent = '수락 완료';
     offerOk.classList.add('done');
+    setTimeout(() => showDone(offerWord + ' 수락이 완료되었습니다', '제작사에 수락 내용이 전달되었어요.', '수락'), 250);
   });
 
   function reset() {
