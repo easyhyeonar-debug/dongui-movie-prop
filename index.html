@@ -42,7 +42,7 @@
   .screen.active { display: flex; }
 
   /* 상단 */
-  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--sub); }
+  .brand { display: flex; align-items: center; font-weight: 700; font-size: 19px; letter-spacing: .08em; color: var(--accent); line-height: 1; }
   .brand i {
     width: 22px; height: 22px; border-radius: 7px; background: var(--accent);
     display: inline-block; position: relative;
@@ -302,7 +302,7 @@
       height: 56px; margin: 0; padding: 0 max(40px, calc((100% - 1200px) / 2));
       gap: 44px; justify-content: flex-start; position: relative; z-index: 2;
     }
-    .home-head .brand { font-size: 19px; color: var(--text); }
+    .home-head .brand { font-size: 21px; }
     .home-head .bell { margin-left: auto; }
     .webnav { display: flex; gap: 30px; }
     .webnav span { font-size: 15px; color: var(--sub); cursor: pointer; padding: 6px 0; }
@@ -474,7 +474,7 @@
 
   <!-- 1. 회원가입 화면 -->
   <section class="screen active" id="signup">
-    <div class="brand reset-zone"><i></i>cast</div>
+    <div class="brand reset-zone">CAST</div>
     <h1>cast에 오신 걸 <br>환영해요</h1>
     <p class="lead">배우 프로필을 만들고 AI 캐스팅을 시작하세요.</p>
     <div class="form">
@@ -489,7 +489,7 @@
 
   <!-- 2. 약관 동의 화면 -->
   <section class="screen" id="consent">
-    <div class="brand reset-zone" id="brand"><i></i>cast</div>
+    <div class="brand reset-zone" id="brand">CAST</div>
     <h1>서비스 이용을 위해 <br>약관에 동의해 주세요</h1>
     <p class="lead">동의하시면 바로 시작할 수 있어요.</p>
 
@@ -627,7 +627,7 @@
   <!-- 3. 홈(메인) 화면 -->
   <section class="screen" id="home">
     <div class="home-head">
-      <div class="brand reset-zone"><i></i>cast</div>
+      <div class="brand reset-zone">CAST</div>
       <nav class="webnav"><span class="on">홈</span><span>오디션</span><span>매칭</span><span>마이</span></nav>
       <span class="bell" aria-label="알림"><svg class="ic"><use href="#i-bell"/></svg></span>
     </div>
@@ -689,7 +689,7 @@
       <div class="aud-wrap">
       <div class="sec"><h3>나에게 맞는 오디션</h3><a>전체보기</a></div>
       <div class="aud-list">
-      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#c9d6ff,#8aa4f0)"><em>D-3</em></span><div><strong>장편 「낮은 목소리」</strong><p>20대 여성 · 주연 · 서울</p></div><span class="match">매칭 96%</span></div>
+      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#c9d6ff,#8aa4f0)"><em>D-3</em></span><div><strong>장편 「낮은 목소리」</strong><p>20대 남성 · 주연 · 서울</p></div><span class="match">매칭 96%</span></div>
       <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#ffe1c9,#f0aa7a)"><em>D-7</em></span><div><strong>드라마 「유리정원」</strong><p>20~30대 · 조연 · 8부작</p></div><span class="match">매칭 91%</span></div>
       <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#d3f1e2,#7cc6a1)"><em>D-12</em></span><div><strong>광고 「새벽의 온도」</strong><p>얼굴 단독 출연 · 1회 촬영</p></div><span class="match">매칭 88%</span></div>
       <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#e6dcff,#a690e8)"><em>상시</em></span><div><strong>단편 「복제된 오후」</strong><p>AI 합성 테스트 · 촬영 없음</p></div><span class="match">매칭 84%</span></div>
