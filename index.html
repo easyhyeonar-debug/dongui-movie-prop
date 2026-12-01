@@ -207,6 +207,11 @@
     .form { overflow: visible; flex: none; margin-bottom: 8px; }
     .list { flex: none; }
     #signup.active, #consent.active { overflow-y: auto; }
+    #signup h1 br, #consent h1 br { display: none; }
+    #signup h1, #consent h1 { margin-top: 22px; }
+    #signup .lead, #consent .lead { margin-bottom: 22px; }
+    .field { margin-bottom: 12px; }
+    .field input { padding: 12px 14px; }
 
     /* 홈: 웹 서비스 레이아웃 */
     #home { margin: 0; background: var(--soft); }
@@ -284,7 +289,7 @@
   <!-- 1. 회원가입 화면 -->
   <section class="screen active" id="signup">
     <div class="brand reset-zone"><i></i>cast</div>
-    <h1>cast에 오신 걸<br>환영해요</h1>
+    <h1>cast에 오신 걸 <br>환영해요</h1>
     <p class="lead">배우 프로필을 만들고 AI 캐스팅을 시작하세요.</p>
     <div class="form">
       <label class="field"><span>이름</span><input id="nameInput" type="text" placeholder="이름을 입력해 주세요" autocomplete="off"></label>
@@ -299,7 +304,7 @@
   <!-- 2. 약관 동의 화면 -->
   <section class="screen" id="consent">
     <div class="brand reset-zone" id="brand"><i></i>cast</div>
-    <h1>서비스 이용을 위해<br>약관에 동의해 주세요</h1>
+    <h1>서비스 이용을 위해 <br>약관에 동의해 주세요</h1>
     <p class="lead">동의하시면 바로 시작할 수 있어요.</p>
 
     <div class="all" id="all"><span class="chk"></span>약관 전체 동의</div>
@@ -438,7 +443,7 @@
       <span class="bell" aria-label="알림"></span>
     </div>
     <div class="home-body">
-      <div class="hello"><span id="helloName">배우</span>님,<br>오늘의 배역을 찾고 있어요</div>
+      <div class="hello"><span id="helloName">배우</span>님, <br>오늘의 배역을 찾고 있어요</div>
 
       <div class="ai-wrap">
       <div class="ai-card">
