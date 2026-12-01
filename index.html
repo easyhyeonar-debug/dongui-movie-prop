@@ -161,7 +161,46 @@
   .sec a { font-size: 13px; color: var(--sub); text-decoration: none; }
   .aud { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .aud:last-child { border-bottom: 0; }
-  .thumb { width: 56px; height: 72px; border-radius: 10px; flex: none; }
+  .thumb {
+    width: 56px; height: 72px; border-radius: 10px; flex: none; position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(255,255,255,.55) 0 17%, transparent 18%),
+      radial-gradient(ellipse 46% 34% at 50% 100%, rgba(255,255,255,.45) 0 98%, transparent 100%),
+      var(--g);
+  }
+  .thumb em { display: none; }
+  .hero-sub { font-size: 14px; color: var(--sub); margin: -8px 0 18px; line-height: 1.55; }
+  .hero-btns { display: none; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .stat { background: var(--soft); border-radius: 14px; padding: 14px; }
+  .stat small { display: block; font-size: 12px; color: var(--sub); }
+  .stat b { display: block; font-size: 20px; margin: 4px 0 2px; letter-spacing: -0.01em; }
+  .stat em { font-style: normal; font-size: 12px; color: #16a34a; }
+  .chips { margin: 6px 0 2px; }
+  .chips span {
+    display: inline-block; font-size: 12px; padding: 3px 9px; border-radius: 999px;
+    background: #eaf0ff; color: var(--accent); margin: 0 4px 4px 0;
+  }
+  .pct { display: block; font-size: 12px; color: var(--sub); margin-top: 6px; }
+  .report { border: 1px solid var(--line); border-radius: 14px; padding: 6px 16px; background: #fff; }
+  .trait { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .trait:last-child { border-bottom: 0; }
+  .trait span { font-size: 13px; color: var(--sub); }
+  .trait b { font-size: 13px; text-align: right; }
+  .trait .bar { grid-column: 1 / -1; background: #e8ebf0; height: 5px; }
+  .trait .bar i { background: var(--accent); }
+  .act { list-style: none; margin: 0; padding: 0; }
+  .act li {
+    position: relative; padding: 10px 0 10px 18px; font-size: 14px; line-height: 1.5;
+    border-bottom: 1px solid var(--line); display: flex; gap: 10px; justify-content: space-between;
+  }
+  .act li:last-child { border-bottom: 0; }
+  .act li::before {
+    content: ""; position: absolute; left: 2px; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  }
+  .act li:first-child::before { background: #ff4d4f; }
+  .act time { font-size: 12px; color: #9aa0a8; white-space: nowrap; }
+  .home-foot { display: none; }
   .aud div { flex: 1; min-width: 0; }
   .aud strong { display: block; font-size: 15px; margin-bottom: 3px; }
   .aud p { margin: 0; font-size: 13px; color: var(--sub); }
@@ -217,43 +256,92 @@
     #home { margin: 0; background: var(--soft); }
     .home-head {
       background: #fff; border-bottom: 1px solid var(--line);
-      padding: 18px max(40px, calc((100% - 1120px) / 2));
-      gap: 40px; justify-content: flex-start;
+      padding: 16px max(40px, calc((100% - 1200px) / 2));
+      gap: 44px; justify-content: flex-start; position: relative; z-index: 2;
     }
-    .home-head .brand { font-size: 18px; color: var(--text); }
+    .home-head .brand { font-size: 19px; color: var(--text); }
     .home-head .bell { margin-left: auto; }
-    .webnav { display: flex; gap: 28px; }
-    .webnav span { font-size: 15px; color: var(--sub); cursor: pointer; }
-    .webnav span.on { color: var(--text); font-weight: 700; }
+    .webnav { display: flex; gap: 30px; }
+    .webnav span { font-size: 15px; color: var(--sub); cursor: pointer; padding: 6px 0; }
+    .webnav span.on { color: var(--text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); }
     .tabbar { display: none; }
 
     .home-body {
-      margin: 0; padding: 36px max(40px, calc((100% - 1120px) / 2)) 60px;
-      display: grid; grid-template-columns: 360px 1fr; gap: 0 32px;
-      grid-template-areas: "hello hello" "ai aud" "prof aud";
+      margin: 0; padding: 0 max(40px, calc((100% - 1200px) / 2)) 0;
+      display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 28px;
+      grid-template-areas: "hero hero" "stats stats" "aud side" "foot foot";
       align-content: start; align-items: start;
     }
-    .hello { grid-area: hello; font-size: 30px; margin: 0 0 28px; }
-    .hello br { display: none; }
-    .ai-wrap { grid-area: ai; }
-    .ai-card { padding: 26px; }
-    .prof-wrap { grid-area: prof; }
-    .profile { background: #fff; }
+
+    /* 상단 히어로 */
+    .hero {
+      grid-area: hero; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; align-items: center;
+      margin: 28px 0 0; padding: 44px 48px; border-radius: 28px;
+      background:
+        radial-gradient(600px 300px at 90% -10%, rgba(47,107,255,.18), transparent 60%),
+        radial-gradient(500px 260px at 0% 110%, rgba(166,144,232,.18), transparent 60%),
+        #fff;
+      box-shadow: 0 6px 30px rgba(17, 20, 24, .05);
+    }
+    .hello { font-size: 34px; margin: 0 0 14px; line-height: 1.35; }
+    .hero-sub { font-size: 16px; margin: 0 0 26px; }
+    .hero-btns { display: flex; gap: 10px; }
+    .hero-btns button {
+      font-family: inherit; font-size: 15px; font-weight: 700; border-radius: 12px; padding: 14px 22px; cursor: pointer; border: 0;
+    }
+    .btn-main { background: var(--accent); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px var(--line) !important; }
+    .ai-card { padding: 28px; border-radius: 22px; box-shadow: 0 14px 40px rgba(47,107,255,.28); }
+    .ai-card b { font-size: 21px; }
+
+    /* 통계 */
+    .stats { grid-area: stats; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0 0; }
+    .stat { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 2px 12px rgba(17, 20, 24, .04); }
+    .stat small { font-size: 13px; }
+    .stat b { font-size: 28px; margin: 6px 0 4px; }
+
+    /* 오디션 카드 */
     .aud-wrap { grid-area: aud; }
-    .aud-wrap .sec { margin-top: 0; }
-    .aud-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .sec { margin: 36px 0 14px; }
+    .sec h3 { font-size: 19px; }
+    .aud-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
     .aud {
       flex-direction: column; align-items: stretch; gap: 0;
-      background: #fff; border: 0; border-radius: 16px; padding: 0; overflow: hidden;
-      box-shadow: 0 2px 12px rgba(17, 20, 24, .05);
+      background: #fff; border: 0 !important; border-radius: 18px; padding: 0; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(17, 20, 24, .05); cursor: pointer;
+      transition: transform .18s, box-shadow .18s;
     }
-    .aud .thumb { width: 100%; height: 150px; border-radius: 0; }
+    .aud:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(17, 20, 24, .10); }
+    .aud .thumb { width: 100%; height: 190px; border-radius: 0; }
+    .thumb em {
+      display: block; position: absolute; left: 12px; top: 12px; font-style: normal;
+      font-size: 12px; font-weight: 700; color: #fff; background: rgba(17,20,24,.55);
+      padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(4px);
+    }
     .aud div { padding: 16px 18px 4px; }
-    .aud .match { padding: 0 18px 16px; }
+    .aud strong { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .aud .match { padding: 6px 18px 18px; }
+
+    /* 오른쪽 사이드 */
+    .side { grid-area: side; }
+    .profile { background: #fff; border-radius: 18px; padding: 20px; align-items: flex-start; box-shadow: 0 2px 12px rgba(17, 20, 24, .04); }
+    .avatar { width: 56px; height: 56px; background: linear-gradient(160deg, #d6deeb, #aab8d4); }
+    .profile strong { font-size: 17px; }
+    .report { border: 0; border-radius: 18px; padding: 8px 20px; box-shadow: 0 2px 12px rgba(17, 20, 24, .04); }
+    .act { background: #fff; border-radius: 18px; padding: 6px 20px; box-shadow: 0 2px 12px rgba(17, 20, 24, .04); }
+    .act li { font-size: 13.5px; }
+
+    .home-foot {
+      grid-area: foot; display: block; margin-top: 56px; padding: 28px 0 40px;
+      border-top: 1px solid var(--line); font-size: 13px; color: #9aa0a8;
+    }
   }
-  @media (min-width: 768px) and (max-width: 1023px) {
-    .home-body { grid-template-columns: 1fr; grid-template-areas: "hello" "ai" "aud" "prof"; }
-    .aud-wrap .sec { margin-top: 28px; }
+  @media (min-width: 768px) and (max-width: 1099px) {
+    .home-body { grid-template-columns: 1fr; grid-template-areas: "hero" "stats" "aud" "side" "foot"; }
+    .hero { grid-template-columns: 1fr; padding: 36px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .side { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .act-wrap { grid-column: 1 / -1; }
   }
 
   /* 버튼 */
@@ -443,38 +531,82 @@
       <span class="bell" aria-label="알림"></span>
     </div>
     <div class="home-body">
-      <div class="hello"><span id="helloName">배우</span>님, <br>오늘의 배역을 찾고 있어요</div>
-
-      <div class="ai-wrap">
-      <div class="ai-card">
-        <small>AI 캐스팅 분석</small>
-        <b id="aiTitle">프로필을 분석하고 있어요</b>
-        <div class="bar"><i id="aiBar"></i></div>
-        <ul class="ai-steps" id="aiSteps">
-          <li>얼굴 특징 분석</li>
-          <li>음성 패턴 분석</li>
-          <li>연기 스타일 매칭</li>
-        </ul>
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hello"><span class="js-name">배우</span>님, <br>오늘의 배역을 찾고 있어요</div>
+          <p class="hero-sub">AI가 얼굴·음성·연기를 분석해 지금 딱 맞는 배역을 찾아드려요.</p>
+          <div class="hero-btns"><button class="btn-main">연기 영상 올리기</button><button class="btn-ghost">오디션 둘러보기</button></div>
+        </div>
+        <div class="ai-wrap">
+        <div class="ai-card">
+          <small>AI 캐스팅 분석</small>
+          <b id="aiTitle">프로필을 분석하고 있어요</b>
+          <div class="bar"><i id="aiBar"></i></div>
+          <ul class="ai-steps" id="aiSteps">
+            <li>얼굴 특징 분석</li>
+            <li>음성 패턴 분석</li>
+            <li>연기 스타일 매칭</li>
+          </ul>
+        </div>
+        </div>
       </div>
+
+      <div class="stats">
+        <div class="stat"><small>매칭된 오디션</small><b>6건</b><em>+4 오늘</em></div>
+        <div class="stat"><small>프로필 조회</small><b>128회</b><em>+32 이번 주</em></div>
+        <div class="stat"><small>캐스팅 제안</small><b>3건</b><em>새 제안 1</em></div>
+        <div class="stat"><small>분석 정확도</small><b>98.2%</b><em>얼굴·음성 기준</em></div>
       </div>
 
       <div class="aud-wrap">
       <div class="sec"><h3>나에게 맞는 오디션</h3><a>전체보기</a></div>
       <div class="aud-list">
-      <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#c9d6ff,#8aa4f0)"></span><div><strong>장편 「낮은 목소리」</strong><p>20대 여성 · 주연 · 마감 D-3</p></div><span class="match">매칭 96%</span></div>
-      <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#ffe1c9,#f0aa7a)"></span><div><strong>드라마 「유리정원」</strong><p>20~30대 · 조연 · 마감 D-7</p></div><span class="match">매칭 91%</span></div>
-      <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#d3f1e2,#7cc6a1)"></span><div><strong>광고 「새벽의 온도」</strong><p>얼굴 단독 출연 · 마감 D-12</p></div><span class="match">매칭 88%</span></div>
-      <div class="aud"><span class="thumb" style="background:linear-gradient(160deg,#e6dcff,#a690e8)"></span><div><strong>단편 「복제된 오후」</strong><p>AI 합성 테스트 · 상시 모집</p></div><span class="match">매칭 84%</span></div>
+      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#c9d6ff,#8aa4f0)"><em>D-3</em></span><div><strong>장편 「낮은 목소리」</strong><p>20대 여성 · 주연 · 서울</p></div><span class="match">매칭 96%</span></div>
+      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#ffe1c9,#f0aa7a)"><em>D-7</em></span><div><strong>드라마 「유리정원」</strong><p>20~30대 · 조연 · 8부작</p></div><span class="match">매칭 91%</span></div>
+      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#d3f1e2,#7cc6a1)"><em>D-12</em></span><div><strong>광고 「새벽의 온도」</strong><p>얼굴 단독 출연 · 1회 촬영</p></div><span class="match">매칭 88%</span></div>
+      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#e6dcff,#a690e8)"><em>상시</em></span><div><strong>단편 「복제된 오후」</strong><p>AI 합성 테스트 · 촬영 없음</p></div><span class="match">매칭 84%</span></div>
+      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#ffd6e0,#e88aa3)"><em>D-5</em></span><div><strong>웹드라마 「두 번째 얼굴」</strong><p>1인 2역 · 주연 · 12부작</p></div><span class="match">매칭 82%</span></div>
+      <div class="aud"><span class="thumb" style="--g:linear-gradient(160deg,#fff1c2,#e3c25e)"><em>D-20</em></span><div><strong>오디오북 「목소리를 빌려드립니다」</strong><p>음성 단독 · 내레이션</p></div><span class="match">매칭 79%</span></div>
       </div>
       </div>
 
-      <div class="prof-wrap">
-      <div class="sec"><h3>내 프로필</h3><a>수정</a></div>
-      <div class="profile">
-        <span class="avatar"></span>
-        <div><strong>프로필 완성도 72%</strong><p>연기 영상을 1개 더 올리면 매칭률이 올라가요</p><div class="bar"><i style="width:72%;transition:none"></i></div></div>
+      <div class="side">
+        <div class="prof-wrap">
+        <div class="sec"><h3>내 프로필</h3><a>수정</a></div>
+        <div class="profile">
+          <span class="avatar"></span>
+          <div>
+            <strong><span class="js-name">배우</span></strong>
+            <div class="chips"><span>20대</span><span>168cm</span><span>차분한 인상</span></div>
+            <p>연기 영상을 1개 더 올리면 매칭률이 올라가요</p>
+            <div class="bar"><i style="width:72%;transition:none"></i></div>
+            <small class="pct">프로필 완성도 72%</small>
+          </div>
+        </div>
+        </div>
+
+        <div class="report-wrap">
+        <div class="sec"><h3>AI 분석 리포트</h3><a>자세히</a></div>
+        <div class="report">
+          <div class="trait"><span>인상</span><b>차분함 · 신뢰감</b><div class="bar"><i style="width:87%;transition:none"></i></div></div>
+          <div class="trait"><span>음색</span><b>중저음 · 부드러움</b><div class="bar"><i style="width:74%;transition:none"></i></div></div>
+          <div class="trait"><span>감정 표현</span><b>절제형</b><div class="bar"><i style="width:92%;transition:none"></i></div></div>
+          <div class="trait"><span>대사 전달력</span><b>상위 12%</b><div class="bar"><i style="width:81%;transition:none"></i></div></div>
+        </div>
+        </div>
+
+        <div class="act-wrap">
+        <div class="sec"><h3>최근 활동</h3></div>
+        <ul class="act">
+          <li><span><b>「복제된 오후」</b> 제작사가 내 프로필을 열람했어요</span><time>방금</time></li>
+          <li>음성 샘플 학습이 완료되었어요<time>3분 전</time></li>
+          <li>얼굴 데이터 분석이 완료되었어요<time>5분 전</time></li>
+          <li>약관 동의가 완료되었어요<time>6분 전</time></li>
+        </ul>
+        </div>
       </div>
-      </div>
+
+      <footer class="home-foot">© cast · 이용약관 · 개인정보처리방침 · 고객센터</footer>
     </div>
     <nav class="tabbar">
       <span class="on">홈</span><span>오디션</span><span>매칭</span><span>마이</span>
@@ -499,7 +631,7 @@
 
   document.getElementById('signupNext').addEventListener('click', () => {
     const n = document.getElementById('nameInput').value.trim();
-    document.getElementById('helloName').textContent = n || '배우';
+    document.querySelectorAll('.js-name').forEach(el => { el.textContent = n || '배우'; });
     show(consent);
   });
 
