@@ -755,6 +755,8 @@
   document.getElementById('signupNext').addEventListener('click', () => {
     const n = document.getElementById('nameInput').value.trim();
     document.querySelectorAll('.js-name').forEach(el => { el.textContent = n || '배우'; });
+    // 관리자 페이지(/admin/)의 회원 목록 맨 위에 '신규 가입'으로 보이게 기록 (같은 기기·브라우저에서만)
+    try { if (n) localStorage.setItem('cast_lastSignup', JSON.stringify({ name: n, time: Date.now() })); } catch (e) {}
     show(consent);
   });
 
