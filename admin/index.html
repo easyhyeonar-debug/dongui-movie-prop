@@ -353,7 +353,7 @@
   const CONSENTS = ['얼굴 정보 수집 및 분석', '음성 정보 수집 및 분석', '연기 영상 분석', 'AI 기반 캐스팅 매칭', '오디션 테스트 콘텐츠 생성 및 활용', '서비스 이용 과정에서 생성되는 음성·텍스트 데이터 활용'];
   // 소품용 가짜 회원 (c: 동의 항목 6개, 1=동의)
   const members = [
-    { id:'donghoon.p', name:'박동훈', g:'남', age:28, h:180, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-3673', dev:'PC' },
+    { id:'donghoon.p', name:'박동훈', g:'남', age:28, h:176, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-3673', dev:'PC' },
     { id:'kimdj94', name:'김도준', g:'남', age:26, h:174, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-2741' },
     { id:'seoeun_l', name:'이서은', g:'여', age:24, h:165, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:3, phone:'010-****-8812' },
     { id:'junho.p', name:'박준호', g:'남', age:31, h:176, grade:'VIP회원', c:[1,1,1,1,1,1], st:'정상', login:12, phone:'010-****-0937' },
@@ -379,7 +379,7 @@
     if (last && last.name) {
       // 같은 이름(예: 박동훈)이 이미 있으면 그 회원을 맨 위 신규로 올림 (중복 방지)
       const k = members.findIndex(m => m.name === last.name);
-      const base = k >= 0 ? members.splice(k, 1)[0] : { id:'user' + String(last.time || Date.now()).slice(-5), name:last.name, g:'남', age:27, h:180, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-0000' };
+      const base = k >= 0 ? members.splice(k, 1)[0] : { id:'user' + String(last.time || Date.now()).slice(-5), name:last.name, g:'남', age:27, h:176, grade:'일반회원', c:[1,1,1,1,1,1], st:'정상', login:1, phone:'010-****-0000' };
       members.unshift(Object.assign(base, { time:new Date(Math.max(last.time || 0, Date.now() - 3 * 60000)), isNew:true, dev: base.dev || last.dev }));
     }
   } catch (e) {}
