@@ -203,7 +203,7 @@
   }
   .promo-track::-webkit-scrollbar { display: none; }
   .slide {
-    flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: start; position: relative;
+    flex: 0 0 100%; aspect-ratio: 2.4 / 1; scroll-snap-align: start; position: relative;
     border-radius: 16px; overflow: hidden; display: block; cursor: pointer; background: #dfe8ff;
   }
   .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
@@ -212,9 +212,10 @@
   .slide-txt { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); }
   .slide-txt small { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #8fb0ff; }
   .slide-light .slide-txt small { color: var(--accent); }
-  .slide-txt b { display: block; font-size: 22px; margin: 4px 0 6px; letter-spacing: -0.02em; }
-  .slide-txt p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; opacity: .85; }
-  .slide-cta { display: inline-block; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 9px; background: #fff; color: var(--text); }
+  .slide-txt b { display: block; font-size: 19px; margin: 3px 0 4px; letter-spacing: -0.02em; }
+  .slide-txt p { margin: 0; font-size: 12px; line-height: 1.5; opacity: .85; }
+  .slide-txt p br { display: none; }
+  .slide-cta { display: none; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 9px; background: #fff; color: var(--text); }
   .slide-light .slide-cta { background: var(--accent); color: #fff; }
   .promo-count {
     position: absolute; right: 10px; bottom: 10px; font-size: 11px; font-weight: 500; color: #fff;
@@ -230,7 +231,17 @@
   .quick a { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; color: var(--text); text-align: center; cursor: pointer; word-break: keep-all; line-height: 1.3; }
   .quick a span { width: 54px; height: 54px; border-radius: 17px; background: #eef3ff; color: var(--accent); display: grid; place-items: center; }
   .quick a span .ic { width: 26px; height: 26px; }
-  .home-foot { display: none; }
+  .cs {
+    display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text);
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer;
+  }
+  .cs-ic { width: 44px; height: 44px; border-radius: 14px; background: #eef3ff; color: var(--accent); display: grid; place-items: center; flex: none; }
+  .cs div { flex: 1; min-width: 0; }
+  .cs b { display: block; font-size: 18px; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+  .cs p { margin: 2px 0 0; font-size: 12px; color: var(--sub); }
+  .cs-call { flex: none; font-size: 13px; font-weight: 700; color: #fff; background: var(--accent); padding: 9px 12px; border-radius: 10px; }
+  .home-foot { display: block; margin-top: 24px; padding: 16px 0 4px; border-top: 1px solid var(--line); font-size: 12px; color: #9aa0a8; line-height: 1.6; }
+  .home-foot a { color: inherit; }
   .aud div { flex: 1; min-width: 0; }
   .aud strong { display: block; font-size: 15px; margin-bottom: 3px; }
   .aud p { margin: 0; font-size: 13px; color: var(--sub); }
@@ -342,8 +353,10 @@
     /* 배너 캐러셀 */
     .promo { grid-area: promo; margin-top: 20px; }
     .promo-track { gap: 18px; border-radius: 22px; }
-    .slide { flex-basis: calc((100% - 18px) / 2); border-radius: 22px; }
-    .slide-txt { left: 40px; }
+    .slide { flex-basis: 100%; aspect-ratio: auto; height: 280px; border-radius: 22px; }
+    .slide-txt { left: 56px; }
+    .slide-txt p br { display: inline; }
+    .slide-cta { display: inline-block; }
     .slide-txt small { font-size: 12px; }
     .slide-txt b { font-size: 30px; margin: 6px 0 8px; }
     .slide-txt p { font-size: 15px; margin-bottom: 18px; }
@@ -391,6 +404,8 @@
     .report { border: 0; border-radius: 18px; padding: 8px 20px; box-shadow: 0 2px 12px rgba(17, 20, 24, .04); }
     .act { background: #fff; border-radius: 18px; padding: 6px 20px; box-shadow: 0 2px 12px rgba(17, 20, 24, .04); }
     .act li { font-size: 13.5px; }
+    .cs { border: 0; border-radius: 18px; padding: 18px 20px; box-shadow: 0 2px 12px rgba(17, 20, 24, .04); }
+    .cs b { font-size: 19px; }
 
     .home-foot {
       grid-area: foot; display: block; margin-top: 56px; padding: 28px 0 40px;
@@ -446,6 +461,7 @@
     <symbol id="i-script" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.5h3l2 5-2.5 1.6a11 11 0 0 0 5.9 5.9l1.6-2.5 5 2v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
   </defs>
 </svg>
@@ -588,6 +604,9 @@
 
       <h5>부칙</h5>
       <p>본 약관은 2026년 11월 1일부터 시행합니다.</p>
+
+      <h5>문의</h5>
+      <p>약관 및 개인정보 처리에 관한 문의는 cast 고객센터(<a href="tel:01026123673" style="color:var(--accent)">010-2612-3673</a>, 평일 10:00~18:00)로 연락해 주세요.</p>
     </div>
     <button class="agree" id="agree2">동의합니다</button>
   </section>
@@ -708,9 +727,18 @@
           <li>약관 동의가 완료되었어요<time>6분 전</time></li>
         </ul>
         </div>
+
+        <div class="cs-wrap">
+        <div class="sec"><h3>고객센터</h3></div>
+        <a class="cs" href="tel:01026123673">
+          <span class="cs-ic"><svg class="ic"><use href="#i-phone"/></svg></span>
+          <div><b>010-2612-3673</b><p>평일 10:00 ~ 18:00 · 점심 12:00 ~ 13:00</p></div>
+          <span class="cs-call">전화하기</span>
+        </a>
+        </div>
       </div>
 
-      <footer class="home-foot">© cast · 이용약관 · 개인정보처리방침 · 고객센터</footer>
+      <footer class="home-foot">© cast · 이용약관 · 개인정보처리방침 · 고객센터 <a href="tel:01026123673">010-2612-3673</a></footer>
     </div>
     <nav class="tabbar">
       <span class="on"><svg class="ic"><use href="#i-home"/></svg>홈</span><span><svg class="ic"><use href="#i-film"/></svg>오디션</span><span><svg class="ic"><use href="#i-spark"/></svg>매칭</span><span><svg class="ic"><use href="#i-user"/></svg>마이</span>
