@@ -309,7 +309,7 @@
     .home-body {
       margin: 0; padding: 0 max(40px, calc((100% - 1200px) / 2)) 0;
       display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 28px;
-      grid-template-areas: "promo promo" "hero hero" "quick quick" "stats stats" "aud side" "foot foot";
+      grid-template-areas: "promo promo" "hero hero" "quick quick" "aud side" "foot foot";
       align-content: start; align-items: start;
     }
 
@@ -415,7 +415,7 @@
     }
   }
   @media (min-width: 768px) and (max-width: 1099px) {
-    .home-body { grid-template-columns: 1fr; grid-template-areas: "promo" "hero" "quick" "stats" "aud" "side" "foot"; }
+    .home-body { grid-template-columns: 1fr; grid-template-areas: "promo" "hero" "quick" "aud" "side" "foot"; }
     .hero { grid-template-columns: 1fr; padding: 36px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .side { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
@@ -674,13 +674,6 @@
         <a><span><svg class="ic"><use href="#i-face"/></svg></span>얼굴 분석</a>
         <a><span><svg class="ic"><use href="#i-mic"/></svg></span>음성 녹음</a>
         <a><span><svg class="ic"><use href="#i-script"/></svg></span>대본 연습</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><svg class="ic"><use href="#i-film"/></svg><small>매칭된 오디션</small><b>6건</b><em>+4 오늘</em></div>
-        <div class="stat"><svg class="ic"><use href="#i-eye"/></svg><small>프로필 조회</small><b>128회</b><em>+32 이번 주</em></div>
-        <div class="stat"><svg class="ic"><use href="#i-mail"/></svg><small>캐스팅 제안</small><b>3건</b><em>새 제안 1</em></div>
-        <div class="stat"><svg class="ic"><use href="#i-target"/></svg><small>분석 정확도</small><b>98.2%</b><em>얼굴·음성 기준</em></div>
       </div>
 
       <div class="aud-wrap">
