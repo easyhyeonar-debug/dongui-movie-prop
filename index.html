@@ -608,17 +608,21 @@
   .vmodal.on { display: flex; }
   .vmodal video { width: min(100%, 1100px); max-height: 82vh; border-radius: 12px; background: #000; }
   .vmodal .vclose { position: absolute; top: 14px; right: 18px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
-  /* 앱 내 푸시 알림: 종 누르고 5초 뒤 위에서 내려옴 → 누르면 최종 캐스팅 결과 화면 */
-  .push { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); z-index: 1200; width: min(calc(100% - 20px), 400px);
-    transform: translate(-50%, calc(-100% - 30px)); transition: transform .45s cubic-bezier(.2,.9,.25,1.15);
-    padding: 12px 16px; border-radius: 20px; cursor: pointer; text-align: left; color: #111;
-    background: rgba(250,250,252,.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.04); }
+  /* 앱 내 푸시 알림 (실제 휴대폰 알림 스타일): 종 누르고 5초 뒤 내려옴 → 누르면 최종 캐스팅 결과 화면 */
+  .push { position: fixed; left: 50%; top: calc(8px + env(safe-area-inset-top)); z-index: 1200; width: min(calc(100% - 16px), 380px);
+    transform: translate(-50%, calc(-100% - 24px)); transition: transform .55s cubic-bezier(.18,1.25,.4,1);
+    padding: 11px 14px 12px; border-radius: 22px; cursor: pointer; text-align: left; color: #000; -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: rgba(242,242,247,.78); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px);
+    box-shadow: 0 8px 28px rgba(0,0,0,.14), 0 1px 2px rgba(0,0,0,.06); }
   .push.on { transform: translate(-50%, 0); }
-  .push small { display: flex; justify-content: space-between; font-size: 12px; color: #8a8f98; margin-bottom: 2px; }
-  .push b { display: block; font-size: 15px; line-height: 1.35; }
-  .push .pmsg { display: block; font-size: 13.5px; color: #4b5260; line-height: 1.4; word-break: keep-all; }
-  @media (min-width: 768px) { .push { left: auto; right: 24px; transform: translate(0, calc(-100% - 30px)); } .push.on { transform: translate(0, 0); } }
+  .push:active { transform: translate(-50%, 0) scale(.97); transition-duration: .15s; }
+  .push .phead { display: flex; align-items: baseline; gap: 8px; }
+  .push b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .push time { flex: none; font-size: 13px; color: rgba(60,60,67,.6); }
+  .push .pmsg { display: block; margin-top: 1px; font-size: 15px; line-height: 1.3; color: #000; letter-spacing: -0.01em; word-break: keep-all;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (min-width: 768px) { .push { left: auto; right: 16px; transform: translate(0, calc(-100% - 24px)); } .push.on { transform: translate(0, 0); } .push:active { transform: scale(.97); } }
 </style>
 </head>
 <body>
@@ -1183,7 +1187,7 @@
   })();
 </script>
 <div class="push" id="push" role="button" aria-label="캐스팅 결과 알림 열기">
-  <small><span>CAST</span><span>지금</span></small><b>최종 캐스팅 결과가 도착했습니다</b><span class="pmsg">「CONSENSUS」 캐스팅 결과를 확인해 보세요.</span>
+  <div class="phead"><b>최종 캐스팅 결과가 도착했습니다</b><time>지금</time></div><span class="pmsg">「CONSENSUS」 캐스팅 결과를 확인해 보세요.</span>
 </div>
 <script>
   // 종(알림) 누르고 5초 뒤 → 앱 내 푸시 + '띵' → 푸시 누르면 최종 캐스팅 결과 화면
