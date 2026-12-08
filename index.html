@@ -608,19 +608,24 @@
   .vmodal.on { display: flex; }
   .vmodal video { width: min(100%, 1100px); max-height: 82vh; border-radius: 12px; background: #000; }
   .vmodal .vclose { position: absolute; top: 14px; right: 18px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
-  /* 푸시 알림 배너 (종 누르면 위에서 내려옴) */
-  .push { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); z-index: 1200; width: min(calc(100% - 20px), 400px);
-    transform: translate(-50%, calc(-100% - 30px)); transition: transform .45s cubic-bezier(.2,.9,.25,1.15);
-    display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; cursor: pointer;
-    background: rgba(250,250,252,.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.04); color: #111; text-align: left; }
-  .push.on { transform: translate(-50%, 0); }
-  .push img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
-  .push .pt { min-width: 0; flex: 1; }
-  .push .pt small { display: flex; justify-content: space-between; font-size: 12px; color: #8a8f98; margin-bottom: 2px; }
-  .push .pt b { display: block; font-size: 15px; line-height: 1.35; }
-  .push .pt span { display: block; font-size: 13.5px; color: #4b5260; line-height: 1.4; word-break: keep-all; }
-  @media (min-width: 768px) { .push { left: auto; right: 24px; transform: translate(0, calc(-100% - 30px)); } .push.on { transform: translate(0, 0); } }
+  /* 바탕화면(잠금화면) + 푸시 알림: 종 → 바탕화면 → 5초 뒤 푸시 → 누르면 캐스팅 결과 */
+  .wall { position: fixed; inset: 0; z-index: 1100; display: none; flex-direction: column; align-items: center; color: #fff;
+    padding-top: calc(70px + env(safe-area-inset-top)); user-select: none;
+    background: radial-gradient(120% 70% at 20% 10%, #7f5cff 0%, transparent 60%), radial-gradient(90% 60% at 90% 80%, #ff7aa8 0%, transparent 60%),
+      radial-gradient(80% 60% at 10% 95%, #2fb7ff 0%, transparent 55%), linear-gradient(160deg, #1b1f4a, #3a1f5c 55%, #12152e); }
+  .wall.on { display: flex; animation: wallIn .35s ease; }
+  @keyframes wallIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+  .wall .wdate { font-size: 18px; font-weight: 500; opacity: .9; }
+  .wall .wtime { font-size: 84px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-top: 4px; }
+  .wall .whint { position: absolute; bottom: calc(26px + env(safe-area-inset-bottom)); width: 130px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.75); }
+  .push { position: fixed; left: 50%; top: calc(210px + env(safe-area-inset-top)); z-index: 1200; width: min(calc(100% - 24px), 400px);
+    transform: translate(-50%, -16px) scale(.96); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.2,.9,.25,1.15), opacity .3s;
+    padding: 13px 16px; border-radius: 20px; cursor: pointer; text-align: left; color: #111;
+    background: rgba(255,255,255,.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .push.on { transform: translate(-50%, 0) scale(1); opacity: 1; pointer-events: auto; }
+  .push small { display: flex; justify-content: space-between; font-size: 12px; color: #6b7280; margin-bottom: 3px; }
+  .push b { display: block; font-size: 15px; line-height: 1.35; }
+  .push .pmsg { display: block; font-size: 13.5px; color: #374151; line-height: 1.4; word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -1184,15 +1189,15 @@
     paint();
   })();
 </script>
+<div class="wall" id="wall" aria-hidden="true"><div class="wdate" id="wdate"></div><div class="wtime" id="wtime"></div><span class="whint"></span></div>
 <div class="push" id="push" role="button" aria-label="캐스팅 결과 알림 열기">
-  <img src="icon-192.png" alt="">
-  <div class="pt"><small><span>CAST</span><span>지금</span></small><b>최종 캐스팅 결과가 도착했습니다</b><span>「CONSENSUS」 캐스팅 결과를 확인해 보세요.</span></div>
+  <small><span>CAST</span><span>지금</span></small><b>최종 캐스팅 결과가 도착했습니다</b><span class="pmsg">「CONSENSUS」 캐스팅 결과를 확인해 보세요.</span>
 </div>
 <script>
-  // 종(알림) → 푸시 배너 + '띵' 소리 → 배너 누르면 최종 캐스팅 결과 화면
+  // 1) 종 누르면 바탕화면  2) 5초 뒤 푸시 + '띵'  3) 푸시 누르면 최종 캐스팅 결과 화면
   (function () {
-    const push = document.getElementById('push');
-    let hideT = null, ac = null;
+    const wall = document.getElementById('wall'), push = document.getElementById('push');
+    let pushT = null, clockT = null, ac = null;
     function ding() {
       try {
         ac = ac || new (window.AudioContext || window.webkitAudioContext)();
@@ -1208,20 +1213,29 @@
         });
       } catch (e) {}
     }
-    const hide = () => { clearTimeout(hideT); push.classList.remove('on'); };
-    function showPush() {
-      hide();
-      requestAnimationFrame(() => requestAnimationFrame(() => push.classList.add('on')));
-      ding();
-      if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
-      hideT = setTimeout(hide, 6000);
+    function tick() {
+      const n = new Date(), days = ['일', '월', '화', '수', '목', '금', '토'];
+      document.getElementById('wdate').textContent = (n.getMonth() + 1) + '월 ' + n.getDate() + '일 ' + days[n.getDay()] + '요일';
+      document.getElementById('wtime').textContent = n.getHours() + ':' + String(n.getMinutes()).padStart(2, '0');
     }
-    window.showCastPush = showPush;
-    push.addEventListener('click', () => { hide(); window.openOffer('cast'); });
-    // 위로 쓸어 올리면 닫기
-    let y0 = null;
-    push.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
-    push.addEventListener('touchend', e => { if (y0 !== null && y0 - e.changedTouches[0].clientY > 25) { e.preventDefault(); hide(); } y0 = null; });
+    function startWall() {
+      // 첫 터치 때 소리를 미리 켜 두어야 5초 뒤에도 '띵'이 남 (모바일 정책)
+      try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {}
+      clearTimeout(pushT); clearInterval(clockT);
+      push.classList.remove('on');
+      tick(); clockT = setInterval(tick, 10000);
+      wall.classList.add('on');
+      pushT = setTimeout(() => {
+        push.classList.add('on'); ding();
+        if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+      }, 5000);
+    }
+    window.showCastPush = startWall;
+    push.addEventListener('click', () => {
+      clearTimeout(pushT); clearInterval(clockT);
+      push.classList.remove('on'); wall.classList.remove('on');
+      window.openOffer('cast');
+    });
   })();
 </script>
 <div class="vmodal" id="vmodal"><button class="vclose" id="vclose" aria-label="닫기">×</button><video id="vplayer" controls playsinline></video></div>
